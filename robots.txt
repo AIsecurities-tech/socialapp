@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://aisecurities-tech.github.io/socialapp/sitemap.xml
