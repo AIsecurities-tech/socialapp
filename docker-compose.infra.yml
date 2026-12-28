@@ -1,0 +1,74 @@
+# Local development infrastructure only (PostgreSQL + Redis).
+# The applications run on the host via `npm run dev:web` / `dev:admin` / `worker`.
+#
+#   Start:   docker compose -f docker-compose.infra.yml up -d
+#   Status:  docker compose -f docker-compose.infra.yml ps
+#   Stop:    docker compose -f docker-compose.infra.yml stop
+#
+# `restart: unless-stopped` keeps both services running across Docker/host
+# restarts, so the application stays available without manual intervention.
+#
+# Host ports are deliberately non-default (15432 / 63790) so they cannot
+# collide with an already-installed PostgreSQL or another project's Redis.
+#
+# PostgreSQL was previously published on 55432. On Windows that port falls
+# inside a Hyper-V/WSL reserved TCP exclusion range, so Docker cannot bind it
+# ("bind: An attempt was made to access a socket in a way forbidden by its
+# access permissions") and the container silently came up with no host
+# mapping at all. 15432 sits below the dynamic port range and is stable.
+# Check the current reservations with:
+#   netsh interface ipv4 show excludedportrange protocol=tcp
+#
+# NOTE ON NAMING — the project name and the two volume keys below are
+# deliberately still `atelier*`, even though the product is now SocialApp.
+# Docker derives a volume's physical name from `<project>_<volume key>`, so the
+# existing database lives in `atelier-infra_atelier_pgdata`. Renaming either
+# identifier would not move that volume; it would silently create an empty one
+# and look exactly like the database had been wiped. Container names are
+# cosmetic and have been renamed.
+#
+# To adopt fully renamed volumes on purpose, dump first:
+#   docker exec socialapp-postgres pg_dump -U app ai_social > dump.sql
+#   docker compose -f docker-compose.infra.yml down -v
+#   (rename the identifiers, bring it back up, then restore the dump)
+
+name: atelier-infra
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: socialapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: ai_social
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - atelier_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d ai_social"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: socialapp-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:63790:6379"
+    volumes:
+      - atelier_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  # See the naming note at the top of this file before renaming these.
+  atelier_pgdata:
+  atelier_redisdata:

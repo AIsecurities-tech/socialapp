@@ -1,0 +1,217 @@
+[
+  {
+    "name": "caption-success-390",
+    "width": 390,
+    "notes": {
+      "intro": true,
+      "button": "Generate · 1 credit",
+      "languages": [
+        "English",
+        "Spanish",
+        "French"
+      ],
+      "overflow:form": 0,
+      "progressText": "Writing your captions…\n\nThis usually takes under a minute. You can keep this page open.\n\nReference job-mock-w4a",
+      "overflow:writing": 0,
+      "variantCount": 2,
+      "overflow:done": 0,
+      "objectiveKept": true,
+      "toneKept": true,
+      "instructionsKept": true
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/generate",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 0
+  },
+  {
+    "name": "caption-success-1280",
+    "width": 1280,
+    "notes": {
+      "intro": true,
+      "button": "Generate · 1 credit",
+      "languages": [
+        "English",
+        "Spanish",
+        "French"
+      ],
+      "overflow:form": 0,
+      "progressText": "Writing your captions…\n\nThis usually takes under a minute. You can keep this page open.\n\nReference job-mock-w4a",
+      "overflow:writing": 0,
+      "variantCount": 2,
+      "overflow:done": 0,
+      "objectiveKept": true,
+      "toneKept": true,
+      "instructionsKept": true
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/generate",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 0
+  },
+  {
+    "name": "caption-402-390",
+    "width": 390,
+    "notes": {
+      "alert": "We couldn't write your captions | You're out of credits. See Billing. | Go to Billing → | Your brief is still below. Change anything you like, then try again.",
+      "retryButton": true,
+      "objectiveKept": true,
+      "toneKept": true,
+      "instructionsKept": true,
+      "overflow:error": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "caption-503-1280",
+    "width": 1280,
+    "notes": {
+      "alert": "We couldn't write your captions | Generation is busy. Try again in a minute. | Your brief is still below. Change anything you like, then try again.",
+      "objectiveKept": true,
+      "toneKept": true,
+      "instructionsKept": true,
+      "overflow:error": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "caption-400-1280",
+    "width": 1280,
+    "notes": {
+      "alert": "We couldn't write your captions | Check the generation details and try again. | Your brief is still below. Change anything you like, then try again.",
+      "fieldError": "Keep this under 600 characters.",
+      "objectiveKept": true,
+      "toneKept": true,
+      "instructionsKept": true,
+      "overflow:validation": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "image-success-390",
+    "width": 390,
+    "notes": {
+      "button": "Generate · 5 credits",
+      "overflow:form": 0,
+      "overflow:creating": 0,
+      "overflow:done": 0,
+      "promptKept": true
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/images/generate",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 0
+  },
+  {
+    "name": "image-success-1280",
+    "width": 1280,
+    "notes": {
+      "button": "Generate · 5 credits",
+      "overflow:form": 0,
+      "overflow:creating": 0,
+      "overflow:done": 0,
+      "promptKept": true
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/images/generate",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a",
+      "GET /api/ai/jobs/job-mock-w4a"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 0
+  },
+  {
+    "name": "image-402-390",
+    "width": 390,
+    "notes": {
+      "alert": "We couldn't create your image | You're out of credits. See Billing. | Go to Billing → | Your brief is still below. Change anything you like, then try again.",
+      "promptKept": true,
+      "overflow:error": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/images/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "image-503-1280",
+    "width": 1280,
+    "notes": {
+      "alert": "We couldn't create your image | Generation is busy. Try again in a minute. | Your brief is still below. Change anything you like, then try again.",
+      "promptKept": true,
+      "overflow:error": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/images/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "image-403-390",
+    "width": 390,
+    "notes": {
+      "panel": "Image creation isn't available yet | Image generation is turned off for your workspace. | Ask your workspace admin to turn on image generation. No credits were used. | Write captions instead | Back to content",
+      "overflow:disabled": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness",
+      "POST /api/ai/images/generate"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 1
+  },
+  {
+    "name": "image-notready-390",
+    "width": 390,
+    "notes": {
+      "panel": "Image creation isn't available yet | No image provider is connected for your plan yet. | Ask your admin to connect an image provider. No credits are used until it works. | Write captions instead | Back to content",
+      "formHidden": true,
+      "overflow:unavailable": 0
+    },
+    "aiCalls": [
+      "GET /api/ai/readiness"
+    ],
+    "consoleErrors": [],
+    "expectedNetworkErrors": 0
+  }
+]

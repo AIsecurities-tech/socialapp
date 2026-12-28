@@ -1,0 +1,23 @@
+﻿1280 {"url":"http://localhost:4700/login?next=%2Fdashboard","h1":"Welcome back","focus":"(none)","overflow":0,"tiles":[],"errors":[],"text":"SocialApp | Home | Features | How It Works | Pricing | Contact | See plans | Create account | Welcome back | Enter your email and password to continue. | Email address | Password | Forgot password? | Show | password | Sign in | ΓåÆ | or sign in with | Google | Google sign-in unavailable | Outlook | Outlook sign-in unavailable | Facebook | Facebook sign-in unavailable | Don't have an account? Create one | Trouble signing in? Reset your password "}
+node : node:internal/modules/run_main:107
+At line:1 char:1
++ node redesign-check/w3c/check.mjs 2>&1 | Out-File redesign-check/w3c/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 240000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:4700/dashboard", waiting until "load"[22m
+
+    at C:\Users\Amit\Videos\amitmvaja\knowledge\projects\SocialApp\redesign-check\w3c\check.mjs:18:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4700/dashboard", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

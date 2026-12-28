@@ -1,0 +1,218 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Confirm local services and health": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974059
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446985855
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447038126
+      }
+    ],
+    "1.2 Typecheck and repair cancelled-worker breakage": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974146
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447043377
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447095580
+      }
+    ],
+    "2.1 Three-region header": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974337
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447107715
+      }
+    ],
+    "2.2 Fixed hero headline and CTAs": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974500
+      }
+    ],
+    "2.3 Hero composition": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974617
+      }
+    ],
+    "2.4 Pause motion and free-plan wording": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974751
+      }
+    ],
+    "2.5 Verify landing page": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446974880
+      }
+    ],
+    "3.1 Login screen states": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975004
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447113786
+      }
+    ],
+    "3.2 Destination handling": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975155
+      }
+    ],
+    "3.3 Real browser proof": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975372
+      }
+    ],
+    "4.1 Activation redirect": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975512
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447119561
+      }
+    ],
+    "4.2 Nav integrity test": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975680
+      }
+    ],
+    "4.3 Accessible mobile sheet": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975816
+      }
+    ],
+    "5.1 Shared generation polling hook": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446975976
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447125872
+      }
+    ],
+    "5.2 Creator forms": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446976103
+      }
+    ],
+    "5.3 Mocked tests and mobile check": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446976401
+      }
+    ],
+    "6.1 Calendar view URL contract": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446976588
+      },
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447131010
+      }
+    ],
+    "6.2 Fill Gaps as \"Draft 2 posts\"": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446976718
+      }
+    ],
+    "6.3 Route tests and calendar UI check": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446976874
+      }
+    ],
+    "7.1 Public CTAs, pricing and structured data": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446977038
+      }
+    ],
+    "8.1 Run acceptance journeys 1–3": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446977202
+      }
+    ],
+    "9.1 Sweep remaining dashboard areas": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446977533
+      }
+    ],
+    "10.1 Final checks and demo verdict": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798446977661
+      }
+    ],
+    "1. Baseline check (workflow A)": [
+      {
+        "executionId": "d40b7924-cc3a-4a66-bf4f-75fad634638a",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447095704
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+﻿
+=== 1280 (1280x800) ===
+  h1: {"t":222,"b":386,"l":88,"r":642} cta1: {"t":490,"b":540,"l":88,"r":302} cta2: {"t":490,"b":540,"l":314,"r":494} phone: {"t":136,"b":636,"l":714,"r":964} seq: {"t":301,"b":510,"l":1001,"r":1151} headerH: 69
+  [PASS] H1 text
+  [PASS] H1 in first viewport
+  [PASS] both CTAs in first viewport
+  [PASS] phone visible in first viewport | top=136 vh=800
+  [PASS] header single row | spread 0px, height 69
+  [PASS] header targets >=44px | []
+  [PASS] no text overlaps phone
+  [PASS] no page horizontal overflow | 0px
+  [PASS] menu opens
+  [PASS] menu panel inside viewport | {"x":872,"y":64,"width":320,"height":247}
+  [PASS] Esc closes menu
+  [PASS] focus returns to menu button
+  [FAIL] anchors clear sticky header | overview:-57
+  [PASS] overflow before full-page shot | 0
+  [PASS] no console/page errors
+  [PASS] no HTTP>=400
+
+=== 1024 (1024x768) ===
+  h1: {"t":190,"b":334,"l":24,"r":511} cta1: {"t":470,"b":520,"l":24,"r":238} cta2: {"t":470,"b":520,"l":250,"r":430} phone: {"t":136,"b":584,"l":566,"r":790} seq: {"t":275,"b":484,"l":827,"r":977} headerH: 69
+  [PASS] H1 text
+  [PASS] H1 in first viewport
+  [PASS] both CTAs in first viewport
+  [PASS] phone visible in first viewport | top=136 vh=768
+  [PASS] header single row | spread 0px, height 69
+  [PASS] header targets >=44px | []
+  [PASS] no text overlaps phone
+  [PASS] no page horizontal overflow | 0px
+  [PASS] menu opens
+  [PASS] menu panel inside viewport | {"x":680,"y":64,"width":320,"height":476}
+  [PASS] Esc closes menu
+  [PASS] focus returns to menu button
+  [FAIL] anchors clear sticky header | overview:-611
+  [PASS] overflow before full-page shot | 0
+  [PASS] no console/page errors
+  [PASS] no HTTP>=400
+
+=== 768 (768x1024) ===
+  h1: {"t":171,"b":315,"l":24,"r":744} cta1: {"t":419,"b":469,"l":24,"r":238} cta2: {"t":419,"b":469,"l":250,"r":430} phone: {"t":502,"b":982,"l":162,"r":402} seq: {"t":659,"b":868,"l":439,"r":589} headerH: 69
+  [PASS] H1 text
+  [PASS] H1 in first viewport
+  [PASS] both CTAs in first viewport
+  [PASS] phone visible in first viewport | top=502 vh=1024
+  [PASS] header single row | spread 0px, height 69
+  [PASS] header targets >=44px | []
+  [PASS] no text overlaps phone
+  [PASS] no page horizontal overflow | 0px
+  [PASS] menu opens
+  [PASS] menu panel inside viewport | {"x":424,"y":64,"width":320,"height":476}
+  [PASS] Esc closes menu
+  [PASS] focus returns to menu button
+  [PASS] anchors clear sticky header
+  [PASS] overflow before full-page shot | 0
+  [PASS] no console/page errors
+  [PASS] no HTTP>=400
+
+=== 390 (390x844) ===
+  h1: {"t":155,"b":269,"l":20,"r":370} cta1: {"t":393,"b":441,"l":20,"r":370} cta2: {"t":453,"b":503,"l":20,"r":370} phone: {"t":537,"b":969,"l":87,"r":303} seq: {"t":1042,"b":1104,"l":35,"r":355} headerH: 69
+  [PASS] H1 text
+  [PASS] H1 in first viewport
+  [PASS] both CTAs in first viewport
+  [PASS] phone visible in first viewport | top=537 vh=844
+  [PASS] header single row | spread 0px, height 69
+  [PASS] header targets >=44px | []
+  [PASS] no text overlaps phone
+  [PASS] no page horizontal overflow | 0px
+  [PASS] menu opens
+  [PASS] menu panel inside viewport | {"x":50,"y":64,"width":320,"height":564}
+  [PASS] Esc closes menu
+  [PASS] focus returns to menu button
+  [FAIL] anchors clear sticky header | pricing:-63, overview:-93
+  [PASS] overflow before full-page shot | 0
+  [PASS] no console/page errors
+  [PASS] no HTTP>=400
+
+=== pause motion / no-js / reduced ===
+  [PASS] loops run by default | 16 running
+  [PASS] data-motion=paused
+  [PASS] no running CSS animations when paused | 0
+  slide opacities paused: 1,0,0,1,0,0
+  [PASS] paused persists after reload
+  [PASS] still no animations after reload
+  [PASS] switch reflects stored choice
+  [PASS] works with storage blocked
+  [PASS] reduced motion: static and nothing at opacity 0 | running 0, hidden 0
+  [PASS] JS-disabled shows all hero/FAQ text
+  [PASS] JS-disabled: no section at opacity 0
+  JSON-LD offers: {"@type":"AggregateOffer","priceCurrency":"INR","offerCount":3,"lowPrice":1999,"highPrice":5999}
+  [PASS] JSON-LD paid AggregateOffer INR
+
+3 CHECK(S) FAILED
+

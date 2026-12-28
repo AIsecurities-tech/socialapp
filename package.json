@@ -1,0 +1,48 @@
+{
+  "name": "socialapp-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "marketing"
+  ],
+  "scripts": {
+    "infra:up": "docker compose -f docker-compose.infra.yml up -d",
+    "infra:down": "docker compose -f docker-compose.infra.yml stop",
+    "infra:status": "docker compose -f docker-compose.infra.yml ps",
+    "setup": "npm run infra:up && npm run db:generate && npm run db:migrate:deploy && npm run db:seed",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "start:web": "npm run start --workspace=apps/web",
+    "start:admin": "npm run start --workspace=apps/admin",
+    "build:web": "npm run build --workspace=apps/web",
+    "build:admin": "npm run build --workspace=apps/admin",
+    "build": "npm run build:web && npm run build:admin",
+    "worker": "tsx --env-file-if-exists=.env apps/web/src/worker-entry.ts",
+    "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-all.ps1",
+    "stop:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-all.ps1 -Stop",
+    "doctor": "tsx --env-file-if-exists=.env scripts/diagnose-login.mts",
+    "doctor:fix": "tsx --env-file-if-exists=.env scripts/diagnose-login.mts --fix",
+    "verify": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-all.ps1",
+    "test:e2e": "playwright test",
+    "test:e2e:admin": "playwright test --config=playwright.admin.config.ts",
+    "test:e2e:all": "npm run test:e2e && npm run test:e2e:admin",
+    "lint": "npm run lint --workspace=apps/web && npm run lint --workspace=apps/admin",
+    "typecheck": "npm run typecheck --workspace=apps/web && npm run typecheck --workspace=apps/admin",
+    "validate": "npm run lint && npm run typecheck && npm run build",
+    "db:generate": "prisma generate --schema=packages/db/prisma/schema.prisma",
+    "db:migrate:dev": "prisma migrate dev --schema=packages/db/prisma/schema.prisma",
+    "db:migrate:deploy": "prisma migrate deploy --schema=packages/db/prisma/schema.prisma",
+    "db:seed": "tsx --env-file-if-exists=.env packages/db/seed.ts",
+    "db:reset": "prisma migrate reset --force --schema=packages/db/prisma/schema.prisma && npm run db:seed",
+    "db:studio": "prisma studio --schema=packages/db/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.2",
+    "jose": "^5.9.3",
+    "prisma": "^5.20.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

@@ -1,0 +1,921 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ================= IDENTITY =================
+
+model User {
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  passwordHash       String?
+  name               String?
+  mustResetPassword  Boolean              @default(false)
+  isDisabled         Boolean              @default(false)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  memberships        Membership[]
+  auditLogs          AuditLog[]
+  notifications      Notification[]
+  resetTokens        PasswordResetToken[]
+  identities         UserIdentity[]
+  AIGenerationRecord AIGenerationRecord[]
+}
+
+// ================= ADMIN (fully separate identity from client User) =================
+// Deliberately its own table + its own app (apps/admin) + its own auth secret so a
+// client credential can never authenticate against the admin panel, even in theory.
+
+enum AdminRole {
+  ADMIN
+  SUPER_ADMIN
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String?
+  role         AdminRole @default(ADMIN)
+  isDisabled   Boolean   @default(false)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ================= WHITE-LABEL / DESIGN SYSTEM (admin-editable) =================
+
+model ThemeSetting {
+  id             String   @id @default("active") // singleton row
+  colorPrimary   String   @default("#10b981")
+  colorAccent    String   @default("#10b981")
+  colorSurface   String   @default("#faf9f7")
+  colorSurfaceDk String   @default("#0e1116")
+  colorInk       String   @default("#1c2024")
+  colorInkDk     String   @default("#f5f5f5")
+  fontDisplay    String   @default("Fraunces")
+  fontBody       String   @default("Inter")
+  radiusPx       Int      @default(18)
+  logoUrl        String?
+  faviconEmoji   String   @default("âœ¨")
+  siteName       String   @default("SocialApp")
+  tagline        String   @default("Your AI marketing team, without the marketing team.")
+  updatedAt      DateTime @updatedAt
+  updatedBy      String? // AdminUser.id, not enforced as FK to keep AdminUser deletable
+}
+
+// ================= INTEGRATION / API KEY REGISTRY (admin "API Management") =================
+
+enum IntegrationCategory {
+  AI_PROVIDER
+  PAYMENTS
+  STORAGE
+  SOCIAL_OAUTH
+  COMMUNICATION
+}
+
+model IntegrationCredential {
+  id            String              @id @default(cuid())
+  key           String              @unique // env var name, e.g. STRIPE_SECRET_KEY
+  label         String
+  category      IntegrationCategory
+  value         String? // the actual API key or secret
+  isConfigured  Boolean             @default(false) // recomputed on each admin page load from process.env presence
+  lastTestedAt  DateTime?
+  lastTestOk    Boolean?
+  lastTestError String?
+  notes         String?
+  updatedAt     DateTime            @updatedAt
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+  SUPER_ADMIN
+}
+
+model Workspace {
+  id                 String                @id @default(cuid())
+  name               String
+  isSuspended        Boolean               @default(false)
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  memberships        Membership[]
+  brands             Brand[]
+  subscription       Subscription?
+  usages             Usage[]
+  creditTxns         CreditTransaction[]
+  jobs               Job[]
+  auditLogs          AuditLog[]
+  aiOverrides        WorkspaceAIOverride[]
+  AIGenerationRecord AIGenerationRecord[]
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        Role      @default(OWNER)
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+// ================= BRAND =================
+
+model Brand {
+  id             String          @id @default(cuid())
+  workspaceId    String
+  name           String
+  website        String?
+  instagramUrl   String?
+  industry       String?
+  location       String?
+  description    String?
+  logoUrl        String?
+  colors         Json? // { primary, secondary, accent }
+  tone           String?
+  targetAudience String?
+  language       String          @default("en")
+  ctaStyle       String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  workspace      Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  knowledge      BrandKnowledge?
+  assets         BrandAsset[]
+  socialAccounts SocialAccount[]
+  posts          Post[]
+  automations    Automation[]
+  campaigns      Campaign[]
+  products       Product[]
+
+  @@index([workspaceId])
+}
+
+model BrandKnowledge {
+  id            String   @id @default(cuid())
+  brandId       String   @unique
+  products      Json?
+  services      Json?
+  brandRules    Json?
+  wordsToUse    String[]
+  wordsToAvoid  String[]
+  competitors   Json?
+  offers        Json?
+  faqs          Json?
+  approvedPosts Json?
+  updatedAt     DateTime @updatedAt
+  brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}
+
+model BrandAsset {
+  id        String   @id @default(cuid())
+  brandId   String
+  type      String // logo | document | image
+  url       String
+  createdAt DateTime @default(now())
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@index([brandId])
+}
+
+enum SocialPlatform {
+  INSTAGRAM
+  FACEBOOK
+  TIKTOK
+  LINKEDIN
+  X
+  PINTEREST
+  GOOGLE_BUSINESS
+}
+
+enum ConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+  MOCK
+}
+
+model SocialAccount {
+  id           String           @id @default(cuid())
+  brandId      String
+  platform     SocialPlatform
+  externalId   String?
+  accessToken  String? // encrypted at rest by app layer
+  refreshToken String? // encrypted at rest by app layer
+  status       ConnectionStatus @default(MOCK)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  brand        Brand            @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  postVariants PostVariant[]
+
+  @@unique([brandId, platform])
+}
+
+// ================= CONTENT =================
+
+enum PostStatus {
+  DRAFT
+  GENERATING
+  REVIEW
+  APPROVED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  REJECTED
+}
+
+enum ContentType {
+  PROMOTIONAL
+  EDUCATIONAL
+  PRODUCT
+  SERVICE
+  TESTIMONIAL
+  ANNOUNCEMENT
+  FESTIVAL
+  SEASONAL
+  LOCAL_EVENT
+  QUESTION
+  POLL
+  STORY
+  REEL
+  TIKTOK
+  CAROUSEL
+  AD
+}
+
+model Post {
+  id          String        @id @default(cuid())
+  brandId     String
+  contentType ContentType
+  status      PostStatus    @default(DRAFT)
+  scheduledAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  brand       Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  variants    PostVariant[]
+  media       Media[]
+  campaignId  String?
+  campaign    Campaign?     @relation(fields: [campaignId], references: [id])
+
+  @@index([brandId])
+  @@index([campaignId])
+}
+
+model PostVariant {
+  id              String         @id @default(cuid())
+  postId          String
+  platform        SocialPlatform
+  caption         String?
+  hashtags        String[]
+  cta             String?
+  language        String         @default("en")
+  isSelected      Boolean        @default(false)
+  socialAccountId String?
+  createdAt       DateTime       @default(now())
+  post            Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  socialAccount   SocialAccount? @relation(fields: [socialAccountId], references: [id])
+
+  @@index([postId])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  postId    String
+  type      String // image | video | thumbnail
+  url       String
+  provider  String?
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+}
+
+model ContentTemplate {
+  id           String          @id @default(cuid())
+  category     String // Restaurant, Salon, Gym, ...
+  name         String
+  contentType  ContentType
+  promptBody   String
+  captionStyle String?
+  hashtags     String[]
+  cta          String?
+  platform     SocialPlatform?
+  createdAt    DateTime        @default(now())
+}
+
+// ================= AUTOMATION =================
+
+model Automation {
+  id        String          @id @default(cuid())
+  brandId   String
+  name      String
+  cronExpr  String // e.g. "0 8 * * 1" every Monday 08:00
+  recipe    Json // { contentType, count, platform, tone }
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  brand     Brand           @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  runs      AutomationRun[]
+
+  @@index([brandId])
+}
+
+model AutomationRun {
+  id           String     @id @default(cuid())
+  automationId String
+  status       String // PENDING | RUNNING | SUCCESS | FAILED
+  startedAt    DateTime   @default(now())
+  finishedAt   DateTime?
+  log          String?
+  automation   Automation @relation(fields: [automationId], references: [id], onDelete: Cascade)
+
+  @@index([automationId])
+}
+
+model Campaign {
+  id        String    @id @default(cuid())
+  brandId   String
+  name      String
+  goal      String?
+  startsAt  DateTime?
+  endsAt    DateTime?
+  createdAt DateTime  @default(now())
+  brand     Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  posts     Post[]
+
+  @@index([brandId])
+}
+
+// ================= BILLING / PLANS =================
+
+model Plan {
+  id                String            @id @default(cuid())
+  name              String            @unique // FREE, STARTER, PRO, PREMIUM
+  priceMonthlyCents Int
+  priceMonthlyUsdCents Int?
+  billingCycle      String            @default("MONTHLY")
+  credits           Int
+  textGenLimit      Int
+  imageGenLimit     Int
+  videoGenLimit     Int
+  voiceGenLimit     Int
+  maxPlatforms      Int
+  maxBrands         Int
+  maxUsers          Int
+  storageMb         Int
+  automationEnabled Boolean           @default(false)
+  advancedAiEnabled Boolean           @default(false)
+  isActive          Boolean           @default(true)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  subscriptions     Subscription[]
+  routingRules      AIRoutingRule[]
+  entitlements      PlanEntitlement[]
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  TRIALING
+  PENDING_ACTIVATION
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  workspaceId          String             @unique
+  planId               String
+  status               SubscriptionStatus @default(TRIALING)
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  plan                 Plan               @relation(fields: [planId], references: [id])
+}
+
+// ================= USAGE / CREDITS =================
+
+enum OperationType {
+  TEXT_GENERATION
+  IMAGE_GENERATION
+  VIDEO_GENERATION
+  VOICE_GENERATION
+  TRANSLATION
+  AI_ANALYSIS
+}
+
+model Usage {
+  id            String        @id @default(cuid())
+  workspaceId   String
+  operation     OperationType
+  provider      String
+  model         String
+  tokensUsed    Int?
+  creditsSpent  Int
+  estimatedCost Decimal       @db.Decimal(10, 4)
+  createdAt     DateTime      @default(now())
+  workspace     Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([createdAt])
+}
+
+model CreditTransaction {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  amount       Int // negative = spend, positive = grant
+  reason       String
+  balanceAfter Int
+  createdAt    DateTime  @default(now())
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+// ================= AI PROVIDER ROUTING =================
+
+enum ProviderCapability {
+  TEXT
+  VISION
+  IMAGE
+  VIDEO
+  VOICE
+}
+
+model AIProvider {
+  id                 String               @id @default(cuid())
+  name               String               @unique // OpenAI, Anthropic, Gemini, HuggingFace, Replicate, Groq, Runware, Kie, Mock
+  apiKeyEnvVar       String? // name of env var holding key; never store raw key in DB
+  capabilities       ProviderCapability[]
+  priority           Int                  @default(100)
+  costPerUnit        Decimal              @default(0) @db.Decimal(10, 6)
+  rateLimit          Int? // requests/min
+  isActive           Boolean              @default(true)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  models             AIModel[]
+  health             ProviderHealth[]
+  routingRules       AIRoutingRule[]
+  AIGenerationRecord AIGenerationRecord[]
+}
+
+model AIModel {
+  id                    String                @id @default(cuid())
+  providerId            String
+  name                  String
+  capability            ProviderCapability
+  isActive              Boolean               @default(true)
+  provider              AIProvider            @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  primaryPolicies       RoutingPolicy[]       @relation("PolicyPrimary")
+  fallbackPolicies      RoutingPolicy[]       @relation("PolicyFallback")
+  workspaceOverrides    WorkspaceAIOverride[]
+  modelCapabilities     ModelCapability[]
+  generationLogs        AIGenerationRecord[]
+  configurationMetadata Json?
+
+  @@unique([providerId, name])
+}
+
+model AIRoutingRule {
+  id          String        @id @default(cuid())
+  planId      String
+  operation   OperationType
+  primaryId   String
+  fallback1Id String?
+  fallback2Id String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  plan        Plan          @relation(fields: [planId], references: [id], onDelete: Cascade)
+  primary     AIProvider    @relation(fields: [primaryId], references: [id])
+
+  @@unique([planId, operation])
+}
+
+model AIRequest {
+  id          String        @id @default(cuid())
+  workspaceId String
+  operation   OperationType
+  providerId  String?
+  modelName   String?
+  prompt      String
+  status      String // PENDING | SUCCESS | FAILED | FALLBACK_USED
+  latencyMs   Int?
+  createdAt   DateTime      @default(now())
+  response    AIResponse?
+
+  @@index([workspaceId])
+}
+
+model AIResponse {
+  id        String    @id @default(cuid())
+  requestId String    @unique
+  content   String?
+  mediaUrl  String?
+  raw       Json?
+  createdAt DateTime  @default(now())
+  request   AIRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}
+
+model ProviderHealth {
+  id           String     @id @default(cuid())
+  providerId   String
+  windowStart  DateTime
+  requests     Int        @default(0)
+  errors       Int        @default(0)
+  timeouts     Int        @default(0)
+  avgLatencyMs Int        @default(0)
+  provider     AIProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, windowStart])
+}
+
+// ================= ANALYTICS / NOTIFICATIONS / AUDIT / JOBS =================
+
+model Analytics {
+  id         String   @id @default(cuid())
+  brandId    String?
+  metric     String
+  value      Float
+  dimension  Json?
+  recordedAt DateTime @default(now())
+
+  @@index([brandId, recordedAt(sort: Desc)])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id          String     @id @default(cuid())
+  workspaceId String?
+  userId      String?
+  action      String
+  metadata    Json?
+  createdAt   DateTime   @default(now())
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+  user        User?      @relation(fields: [userId], references: [id])
+
+  @@index([workspaceId])
+  @@index([userId])
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCESS
+  FAILED
+  DEAD_LETTER
+}
+
+model Job {
+  id          String     @id @default(cuid())
+  workspaceId String?
+  queue       String
+  type        String
+  payload     Json
+  status      JobStatus  @default(QUEUED)
+  attempts    Int        @default(0)
+  maxAttempts Int        @default(5)
+  error       String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+
+  @@index([workspaceId])
+  @@index([status, queue])
+}
+
+// ================= PUBLIC WEBSITE (landing) =================
+
+/// Social proof shown on the public landing page. Nothing is displayed unless
+/// an administrator publishes a real, attributable entry â€” the section renders an
+/// honest empty state instead of invented quotes.
+model Testimonial {
+  id          String   @id @default(cuid())
+  authorName  String
+  authorRole  String?
+  company     String?
+  quote       String
+  isPublished Boolean  @default(false)
+  sortOrder   Int      @default(100)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+enum ContactRequestType {
+  CONTACT
+  DEMO
+}
+
+enum ContactRequestStatus {
+  NEW
+  IN_REVIEW
+  CLOSED
+}
+
+/// Persisted "Contact Us" and "Book Demo" submissions from the public site.
+model ContactRequest {
+  id        String               @id @default(cuid())
+  type      ContactRequestType
+  name      String
+  email     String
+  company   String?
+  website   String?
+  message   String?
+  status    ContactRequestStatus @default(NEW)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  @@index([type, status])
+  @@index([createdAt])
+}
+
+/// Named capability switches evaluated at runtime by both apps.
+/// A flag that does not exist is treated as OFF, so removing a row is safe.
+model FeatureFlag {
+  key          String   @id
+  description  String
+  isEnabled    Boolean  @default(false)
+  /// Optional allowlist of workspace IDs the flag applies to. Empty means
+  /// the flag applies globally when enabled.
+  workspaceIds String[]
+  updatedAt    DateTime @updatedAt
+  updatedBy    String?
+}
+
+enum SystemSettingKind {
+  STRING
+  NUMBER
+  BOOLEAN
+  JSON
+}
+
+/// Operator-editable configuration that must survive a redeploy.
+/// Secrets never live here â€” those stay in environment variables and in
+/// IntegrationCredential, which records presence rather than values.
+model SystemSetting {
+  key         String            @id
+  category    String
+  label       String
+  description String
+  kind        SystemSettingKind @default(STRING)
+  value       String
+  updatedAt   DateTime          @updatedAt
+  updatedBy   String?
+
+  @@index([category])
+}
+
+enum IdentityProvider {
+  GOOGLE
+  FACEBOOK
+  MICROSOFT
+}
+
+/// A social sign-in linked to a local user.
+///
+/// The link is keyed on the provider's immutable subject id, never on email. An
+/// email address can change hands at a provider; a subject id cannot. Once a
+/// link exists, sign-in resolves through it and the current email is only
+/// refreshed for display.
+model UserIdentity {
+  id                String           @id @default(cuid())
+  userId            String
+  provider          IdentityProvider
+  /// The provider's stable subject identifier (`sub`, or the Graph user id).
+  providerAccountId String
+  /// Email the provider reported at link time. Display and audit only.
+  email             String?
+  createdAt         DateTime         @default(now())
+  lastLoginAt       DateTime?
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  /// One account per provider per user, so "link Google" cannot silently stack.
+  @@unique([userId, provider])
+  @@index([userId])
+}
+
+// ================= PHASE 2: NEW ARCHITECTURE =================
+
+model Entitlement {
+  id          String            @id @default(cuid())
+  key         String            @unique // e.g. ai.image, marketing.festival
+  description String?
+  createdAt   DateTime          @default(now())
+  planLimits  PlanEntitlement[]
+}
+
+model PlanEntitlement {
+  id            String      @id @default(cuid())
+  planId        String
+  entitlementId String
+  limit         Int // amount (e.g. 100), or 1 for boolean
+  createdAt     DateTime    @default(now())
+  plan          Plan        @relation(fields: [planId], references: [id], onDelete: Cascade)
+  entitlement   Entitlement @relation(fields: [entitlementId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, entitlementId])
+}
+
+model QualityTier {
+  id              String                @id @default(cuid())
+  name            String                @unique // ECONOMY, STANDARD, PREMIUM
+  description     String?
+  createdAt       DateTime              @default(now())
+  routingPolicies RoutingPolicy[]
+  overrides       WorkspaceAIOverride[]
+}
+
+model RoutingPolicy {
+  id              String      @id @default(cuid())
+  qualityTierId   String
+  featureKey      String // e.g. "social.image", "festival.campaign"
+  primaryModelId  String
+  fallbackModelId String?
+  createdAt       DateTime    @default(now())
+  qualityTier     QualityTier @relation(fields: [qualityTierId], references: [id], onDelete: Cascade)
+  primaryModel    AIModel     @relation("PolicyPrimary", fields: [primaryModelId], references: [id])
+  fallbackModel   AIModel?    @relation("PolicyFallback", fields: [fallbackModelId], references: [id])
+
+  @@unique([qualityTierId, featureKey])
+}
+
+model WorkspaceAIOverride {
+  id            String       @id @default(cuid())
+  workspaceId   String
+  featureKey    String // e.g. "social.image"
+  qualityTierId String?
+  modelId       String?
+  reason        String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  workspace     Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  qualityTier   QualityTier? @relation(fields: [qualityTierId], references: [id])
+  model         AIModel?     @relation(fields: [modelId], references: [id])
+
+  @@unique([workspaceId, featureKey])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  brandId     String
+  name        String
+  description String?
+  price       Decimal? @db.Decimal(10, 2)
+  currency    String?
+  url         String?
+  imageUrl    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@index([brandId])
+}
+
+model Festival {
+  id          String   @id @default(cuid())
+  name        String
+  date        DateTime
+  region      String?
+  category    String?
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model Feature {
+  id           String              @id @default(cuid())
+  key          String              @unique // e.g., marketing.festival.create
+  description  String?
+  isActive     Boolean             @default(true)
+  createdAt    DateTime            @default(now())
+  capabilities FeatureCapability[]
+}
+
+model Capability {
+  id          String              @id @default(cuid())
+  key         String              @unique // e.g., text_generation, image_generation
+  description String?
+  features    FeatureCapability[]
+  models      ModelCapability[]
+}
+
+model FeatureCapability {
+  id           String     @id @default(cuid())
+  featureId    String
+  capabilityId String
+  feature      Feature    @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  capability   Capability @relation(fields: [capabilityId], references: [id], onDelete: Cascade)
+
+  @@unique([featureId, capabilityId])
+}
+
+model ModelCapability {
+  id           String     @id @default(cuid())
+  modelId      String
+  capabilityId String
+  model        AIModel    @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  capability   Capability @relation(fields: [capabilityId], references: [id], onDelete: Cascade)
+
+  @@unique([modelId, capabilityId])
+}
+
+model PromptTemplate {
+  id          String          @id @default(cuid())
+  key         String          @unique // e.g., festival_caption_v1
+  description String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  versions    PromptVersion[]
+}
+
+model PromptVersion {
+  id             String               @id @default(cuid())
+  templateId     String
+  versionNumber  Int
+  systemPrompt   String               @db.Text
+  userPrompt     String               @db.Text
+  variables      Json // Array of string keys
+  isActive       Boolean              @default(false)
+  createdAt      DateTime             @default(now())
+  template       PromptTemplate       @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  generationLogs AIGenerationRecord[]
+
+  @@unique([templateId, versionNumber])
+}
+
+model AIGenerationRecord {
+  id                    String         @id @default(cuid())
+  workspaceId           String
+  userId                String?
+  featureKey            String
+  modelId               String?
+  providerId            String?
+  promptVersionId       String?
+  routingDecision       String? // e.g. "PRIMARY", "FALLBACK", "OVERRIDE"
+  inputReferences       Json?
+  outputReferences      Json?
+  status                String // "PENDING", "SUCCESS", "FAILED"
+  failureReason         String?        @db.Text
+  latencyMs             Int?
+  creditsConsumed       Int            @default(0)
+  estimatedProviderCost Decimal        @default(0) @db.Decimal(10, 6)
+  actualProviderCost    Decimal?       @db.Decimal(10, 6)
+  internalCost          Decimal        @default(0) @db.Decimal(10, 6)
+  createdAt             DateTime       @default(now())
+  workspace             Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user                  User?          @relation(fields: [userId], references: [id])
+  model                 AIModel?       @relation(fields: [modelId], references: [id])
+  provider              AIProvider?    @relation(fields: [providerId], references: [id])
+  promptVersion         PromptVersion? @relation(fields: [promptVersionId], references: [id])
+
+  @@index([workspaceId])
+  @@index([userId])
+}
+
+model CostProtectionRule {
+  id             String   @id @default(cuid())
+  name           String
+  targetType     String // "WORKSPACE", "PLAN", "GLOBAL"
+  targetId       String? // nullable if GLOBAL
+  period         String // "DAILY", "MONTHLY"
+  metric         String // "COST", "MARGIN", "GENERATIONS"
+  threshold      Decimal  @db.Decimal(10, 2)
+  action         String // "ALERT", "SOFT_LIMIT", "BLOCK", "DOWNGRADE_TIER"
+  fallbackTierId String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}

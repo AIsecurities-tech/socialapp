@@ -1,0 +1,128 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Contextual heading": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447495187
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447525924
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448600656
+      }
+    ],
+    "1.2 Form states": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447495372
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449045543
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449607019
+      }
+    ],
+    "2.1 Keep path and query": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447495725
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448623476
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449020152
+      }
+    ],
+    "2.2 Unit tests": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447496016
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449628911
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449985346
+      }
+    ],
+    "3.1 Return-to-feature run": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447496224
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798450013987
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452557078
+      }
+    ],
+    "3.2 Negative paths": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447496414
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452578827
+      },
+      {
+        "executionId": "38324d42-03e4-4b22-8e74-c8fb9b7eeb3d",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798461404623
+      }
+    ],
+    "1. Login screen": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449607315
+      }
+    ],
+    "2. Destination handling": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449985830
+      }
+    ],
+    "3. Browser proof": [
+      {
+        "executionId": "38324d42-03e4-4b22-8e74-c8fb9b7eeb3d",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798461406491
+      }
+    ]
+  }
+}

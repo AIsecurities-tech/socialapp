@@ -1,0 +1,46 @@
+﻿"use client";
+
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { activeHref, hasMultipleDestinations, NAV_GROUPS, pathOf, type NavGroup, type NavItem } from "@/lib/navigation";
+import {
+  BarChart3,
+  CalendarDays,
+  CreditCard,
+  Home,
+  LayoutGrid,
+  Palette,
+  PenSquare,
+  Settings,
+  Share2,
+  Sparkles,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
+
+/**
+ * navigation.ts is a plain .ts module so it cannot hold JSX. It names a lucide
+ * icon and this map resolves it. A missing name falls back to LayoutGrid rather
+ * than rendering nothing.
+ */
+const NAV_ICONS: Record<string, LucideIcon> = {
+  Home,
+  Sparkles,
+  Palette,
+  PenSquare,
+  LayoutGrid,
+  CalendarDays,
+  Workflow,
+  Share2,
+  BarChart3,
+  CreditCard,
+  Settings,
+};
+
+function NavIcon({ name, className }: { name: string; className?: string }) {
+  const Glyph = NAV_ICONS[name] ?? LayoutGrid;
+  return <Glyph className={className} strokeWidth={1.75} aria-hidden="true" />;
+}
+
+

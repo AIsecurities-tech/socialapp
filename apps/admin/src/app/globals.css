@@ -1,0 +1,98 @@
+@import "../../../../packages/design-system/src/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are requested from the document <head> in layout.tsx. An @import placed
+   after the @tailwind rules is invalid CSS and cost an extra blocking request. */
+
+/* Admin runs dark by default, so it inverts the shared ladder from
+   packages/design-system/src/tokens.css. Every stop the markup uses must be
+   redeclared here, otherwise it falls through to the light default and a
+   "subtle" background renders near-white on a dark panel. The 200/300/400/600/800
+   stops were missing, which is why hover and accent states on the design,
+   integrations and system pages had no visible effect. */
+:root {
+  color-scheme: dark;
+  --surface: 237 42% 9%;
+  --surface-raised: 237 35% 13%;
+  --surface-sunken: 237 44% 7%;
+  --ink: 220 30% 96%;
+  --ink-muted: 222 18% 70%;
+  --ink-subtle: 222 14% 55%;
+
+  --primary-50: 238 35% 15%;
+  --primary-100: 237 30% 22%;
+  --primary-200: 237 32% 28%;
+  --primary-300: 237 38% 35%;
+  --primary-400: 237 46% 44%;
+  --primary-500: 237 55% 62%;
+  --primary-600: 237 54% 57%;
+  --primary-700: 237 52% 52%;
+  --primary-800: 237 50% 30%;
+  --primary-900: 237 56% 18%;
+  --primary-950: 237 60% 12%;
+  --primary-fg: 0 0% 100%;
+
+  --neutral-0: 237 42% 9%;
+  --neutral-25: 237 40% 11%;
+  --neutral-50: 237 38% 13%;
+  --neutral-100: 237 34% 16%;
+  --neutral-200: 237 30% 22%;
+  --neutral-300: 237 24% 30%;
+  --neutral-400: 237 18% 45%;
+  --neutral-500: 237 14% 58%;
+  --neutral-600: 222 18% 70%;
+  --neutral-700: 220 22% 82%;
+  --neutral-800: 220 26% 90%;
+  --neutral-900: 220 30% 96%;
+  --neutral-950: 0 0% 100%;
+
+  /* Status "soft" backgrounds must be dark here, not the light defaults. */
+  --success-50: 142 40% 14%;
+  --success-100: 142 36% 20%;
+  --warning-50: 32 50% 14%;
+  --warning-100: 32 46% 20%;
+  --error-50: 0 45% 15%;
+  --error-100: 0 42% 22%;
+  --info-50: 212 45% 15%;
+  --info-100: 212 42% 22%;
+
+  --border: 237 30% 22%;
+  --border-strong: 237 24% 30%;
+  --ring: 237 55% 62%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: hsl(var(--surface));
+  color: hsl(var(--ink));
+  font-family: var(--font-body);
+}
+:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
+.font-display { font-family: var(--font-display); }
+.card-surface {
+  border: 1px solid hsl(var(--ink) / 0.12);
+  border-radius: var(--radius-base);
+  background-color: hsl(var(--surface-raised));
+}
+
+.field {
+  width: 100%;
+  border: 1px solid hsl(var(--ink) / 0.18);
+  border-radius: calc(var(--radius-base) * 0.67);
+  background: hsl(var(--surface-raised));
+  padding: 0.625rem 0.75rem;
+  color: hsl(var(--ink));
+}
+.field::placeholder { color: hsl(var(--ink-muted)); }
+.field:focus { border-color: hsl(var(--primary-500)); outline: none; box-shadow: 0 0 0 1px hsl(var(--primary-500)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,5 @@
+﻿FAIL  non-ASCII bytes found in 1 of 12 PowerShell script(s):
+      rename-app.ps1  (6 byte(s), line(s): 7, 81)
+
+      PowerShell 5.1 can silently skip entire blocks of these files.
+      Replace the characters with ASCII equivalents (- for dashes, straight quotes).

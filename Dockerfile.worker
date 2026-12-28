@@ -1,0 +1,12 @@
+FROM node:20-slim
+RUN apt-get update -y && apt-get install -y openssl
+WORKDIR /repo
+COPY package.json package-lock.json* ./
+COPY apps/web/package.json apps/web/package.json
+COPY apps/admin/package.json apps/admin/package.json
+COPY packages/db/package.json packages/db/package.json
+COPY packages/core/package.json packages/core/package.json
+COPY . .
+RUN npm install --legacy-peer-deps
+RUN npm run db:generate
+CMD ["npm", "run", "worker"]

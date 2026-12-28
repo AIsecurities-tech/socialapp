@@ -1,0 +1,121 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2.1 Caption form": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447498767
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447537455
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448603092
+      }
+    ],
+    "2.2 Caption job states": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447499167
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449057285
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449608892
+      }
+    ],
+    "3.1 Image form": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447499503
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448636617
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449021971
+      }
+    ],
+    "3.2 Image job states": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447499775
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449641435
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449987329
+      }
+    ],
+    "4.1 Mocked browser test": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447500060
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798450028740
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452553186
+      }
+    ],
+    "4.2 Mobile overflow": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447500382
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452596437
+      },
+      {
+        "executionId": "38324d42-03e4-4b22-8e74-c8fb9b7eeb3d",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798461413453
+      }
+    ],
+    "2. Caption creator": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449609181
+      }
+    ],
+    "3. Image creator": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449987603
+      }
+    ]
+  }
+}

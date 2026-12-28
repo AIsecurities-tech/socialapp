@@ -1,0 +1,10 @@
+﻿login attempt 1 /login 
+login attempt 2 /login 
+login attempt 3 /login 
+login attempt 4 /login 
+login attempt 5 /login 
+login attempt 6 /login 
+1280 {"url":"/dashboard","h1":"Good afternoon, Bellavista","focus":"Review 5 posts","overflow":0,"recent":6,"tiles":["Credits | 188 | of 200 this period","Awaiting review | 5 | posts to look at","Scheduled this week | 0 | next 7 days","Connected accounts | 0 | connect one to publish"],"activity":"Recent activity | Nothing yet. Approvals and schedule changes will appear here.","errors":[]}
+landed /dashboard/content?status=REVIEW
+list text All10,Review5
+390 {"url":"/dashboard","h1":"Good afternoon, Bellavista","focus":"Review 5 posts","overflow":0,"recent":6,"tiles":["Credits | 188 | of 200 this period","Awaiting review | 5 | posts to look at","Scheduled this week | 0 | next 7 days","Connected accounts | 0 | connect one to publish"],"activity":"Recent activity | Nothing yet. Approvals and schedule changes will appear here.","errors":[]}

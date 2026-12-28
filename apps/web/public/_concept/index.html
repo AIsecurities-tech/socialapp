@@ -1,0 +1,745 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SocialApp Landing Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a feed you scroll. The page is built from the thing the product makes (posts, reels,
+   a calendar full of them), set inside SocialApp's own indigo + amber brand. Media is drawn inline as
+   SVG/CSS so this file is self-contained; the build swaps them for real photos, MP4 loops and screenshots. */
+:root {
+  /* project tokens: packages/design-system/src/tokens.css */
+  --primary-950: #0f113d;
+  --primary-900: #1a1d5c;
+  --primary-800: #24286c;
+  --primary-700: #2d3079;
+  --primary-400: #6d72cf;
+  --primary-200: #d2d3ef;
+  --primary-50:  #f4f4fb;
+  --accent-600:  #d97706;
+  --accent-400:  #f59e2e;
+  --accent-100:  #fde8c4;
+
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --surface-sunken: #f3f3f8;
+  --fg: #1d1e2f;
+  --fg-muted: #555770;
+  --border: #e4e4ec;
+  --link: var(--primary-700);
+  --chip-bg: var(--primary-50);
+  --chip-fg: var(--primary-800);
+  --on-dark: #ffffff;
+  --on-dark-muted: #c3c5ea;
+  --shadow: 0 1px 2px rgba(20, 22, 60, .06), 0 8px 24px rgba(20, 22, 60, .08);
+  --shadow-lg: 0 24px 60px rgba(10, 12, 50, .28);
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius: 12px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c1f; --surface: #15172e; --surface-sunken: #101127; --fg: #eeeff7; --fg-muted: #a4a6bf;
+    --border: #2a2c47; --link: #a9adf3; --chip-bg: #22255a; --chip-fg: #d2d3ef;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0c1f; --surface: #15172e; --surface-sunken: #101127; --fg: #eeeff7; --fg-muted: #a4a6bf;
+  --border: #2a2c47; --link: #a9adf3; --chip-bg: #22255a; --chip-fg: #d2d3ef;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font-body); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--accent-400); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 600 12px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-600); }
+.section { padding-block: 96px; }
+.section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+.section-head p { color: var(--fg-muted); font-size: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 10px; font: 600 15px/1 var(--font-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-accent { background: var(--accent-600); color: #fff; }
+.btn-accent:hover { background: #c46a05; }
+.btn-ghost-dark { color: var(--on-dark); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.04); }
+.btn-primary { background: var(--primary-700); color: #fff; }
+.example-tag { display: inline-block; font: 600 10px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: 5px 7px; border-radius: 5px; background: rgba(0,0,0,.45); color: #fff; }
+
+/* review banner */
+.concept-note { background: var(--accent-100); color: #5a3405; font-size: 13px; padding-block: 10px; }
+.concept-note .wrap { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(15, 17, 61, .82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 19px/1 var(--font-display); }
+.logo-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-400), var(--accent-600)); display: grid; place-items: center; }
+.nav-links { display: flex; gap: 26px; }
+.nav-links a { color: var(--on-dark-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { display: flex; gap: 10px; align-items: center; }
+.nav-cta .btn { height: 38px; padding: 0 16px; font-size: 14px; }
+.nav-signin { color: #fff; font-size: 14px; text-decoration: none; font-weight: 500; }
+@media (max-width: 880px) { .nav-links { display: none; } }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 75% 20%, #2b2f8f 0%, transparent 60%), radial-gradient(800px 500px at 10% 90%, #3a1f5c 0%, transparent 60%), var(--primary-950); color: var(--on-dark); }
+.hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 88px 96px; }
+.hero-copy { display: grid; gap: 24px; min-width: 0; }
+.hero-pill { display: inline-flex; max-width: 100%; width: fit-content; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 13px; color: var(--on-dark-muted); }
+.hero-pill b { background: var(--accent-600); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 999px; letter-spacing: .04em; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.025em; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent-400), #ffd08a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { font-size: 19px; color: var(--on-dark-muted); max-width: 34em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--on-dark-muted); }
+.hero-proof span { display: inline-flex; gap: 8px; align-items: center; }
+.tick { width: 16px; height: 16px; border-radius: 50%; background: rgba(245,158,46,.18); display: inline-grid; place-items: center; }
+
+.hero-stage { position: relative; height: 600px; min-width: 0; }
+.post-wall { position: absolute; inset: -40px -120px -40px 30px; display: grid; grid-template-columns: repeat(3, 150px); gap: 14px; transform: rotate(-8deg); opacity: .5; justify-content: end; }
+.wall-col { display: grid; gap: 14px; align-content: start; animation: wall 38s linear infinite; }
+.wall-col:nth-child(2) { animation-duration: 46s; animation-direction: reverse; }
+.wall-col:nth-child(3) { animation-duration: 52s; }
+@keyframes wall { to { transform: translateY(-50%); } }
+.phone { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 290px; height: 590px; border-radius: 44px; background: #07081a; padding: 11px; box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,.12) inset; z-index: 2; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #000; }
+.reel-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; animation: reel 12s infinite; }
+.reel-slide:nth-child(1) { animation-delay: 0s; opacity: 1; }
+.reel-slide:nth-child(2) { animation-delay: 4s; }
+.reel-slide:nth-child(3) { animation-delay: 8s; }
+@keyframes reel { 0% { opacity: 0; transform: scale(1.06); } 4% { opacity: 1; } 33% { opacity: 1; transform: scale(1); } 37%, 100% { opacity: 0; } }
+.reel-slide svg { width: 78%; height: auto; }
+.reel-ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 14px 18px; color: #fff; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 22%, transparent 60%, rgba(0,0,0,.7)); }
+.bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #fff; animation: fill 12s linear infinite; }
+.bar:nth-child(1) i { animation-name: fill1; } .bar:nth-child(2) i { animation-name: fill2; } .bar:nth-child(3) i { animation-name: fill3; }
+@keyframes fill1 { 0% { width: 0 } 33.3% { width: 100% } 100% { width: 100% } }
+@keyframes fill2 { 0%, 33.3% { width: 0 } 66.6% { width: 100% } 100% { width: 100% } }
+@keyframes fill3 { 0%, 66.6% { width: 0 } 100% { width: 100% } }
+.reel-handle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-top: 10px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #f59e2e, #c8432b); border: 2px solid #fff; }
+.reel-caption { font-size: 13px; line-height: 1.45; }
+.reel-caption b { display: block; font: 700 22px/1.1 var(--font-display); margin-bottom: 6px; }
+.float-card { position: absolute; z-index: 3; background: var(--surface); color: var(--fg); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-lg); font-size: 13px; display: flex; gap: 10px; align-items: center; animation: bob 6s ease-in-out infinite; }
+.float-card small { display: block; color: var(--fg-muted); font-size: 12px; }
+.float-card .ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+.fc-1 { left: 0; top: 70px; }
+.fc-2 { right: -6px; top: 210px; animation-delay: -2s; }
+.fc-3 { left: -8px; bottom: 150px; animation-delay: -4s; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 980px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 40px; }
+  .hero-stage { height: 560px; }
+  .post-wall { inset: -40px -60px; justify-content: center; }
+}
+@media (max-width: 480px) { .fc-1 { left: -4px; top: 40px; } .fc-2 { right: -4px; } .fc-3 { left: -4px; bottom: 120px; } .phone { width: 250px; height: 510px; } }
+
+/* platforms strip */
+.platforms { border-bottom: 1px solid var(--border); background: var(--surface); }
+.platforms .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-block: 26px; }
+.platforms p { font-size: 13px; color: var(--fg-muted); font-weight: 500; }
+.plat-list { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.plat { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--font-display); color: var(--fg); }
+.plat i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* post tile (shared by wall, gallery, calendar) */
+.post { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; display: grid; place-items: center; color: #fff; isolation: isolate; }
+.post svg.art { width: 66%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+.post .ov { position: absolute; inset: auto 0 0 0; padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+.post .ov b { display: block; font: 700 15px/1.15 var(--font-display); }
+.post .ov small { font-size: 11px; opacity: .85; }
+.post .tag { position: absolute; top: 10px; left: 10px; }
+.t-pizza { background: radial-gradient(circle at 30% 20%, #ffb36b, #d2462a 70%); }
+.t-coffee { background: radial-gradient(circle at 70% 20%, #e5c7a3, #6b4026 75%); }
+.t-cake { background: radial-gradient(circle at 30% 30%, #ffd6e7, #c9477e 80%); }
+.t-dress { background: radial-gradient(circle at 60% 20%, #b8f0e0, #127a6a 80%); }
+.t-gym { background: radial-gradient(circle at 30% 20%, #c9d3ff, #2d3079 80%); }
+.t-house { background: radial-gradient(circle at 70% 30%, #fff1c2, #c27c0e 80%); }
+.t-salon { background: radial-gradient(circle at 40% 20%, #f1d4ff, #7a3cb0 80%); }
+.t-kite { background: linear-gradient(180deg, #7cc9ff, #3c7dd9 70%, #f59e2e); }
+
+/* watch it work: composer loop */
+.demo { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
+.window { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.window-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-sunken); font-size: 13px; color: var(--fg-muted); }
+.window-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.window-bar span { margin-left: 8px; }
+.composer { display: grid; grid-template-columns: 220px 1fr 200px; min-height: 380px; }
+.c-col { padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.c-col + .c-col { border-left: 1px solid var(--border); }
+.c-label { font: 600 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-muted); }
+.field { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 13px; min-height: 40px; background: var(--surface-sunken); overflow: hidden; display: flex; align-items: center; gap: 1px; min-width: 0; }
+.typed { display: block; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; flex: 0 1 auto; }
+.caret { display: inline-block; width: 2px; height: 1em; background: var(--accent-600); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; font-weight: 500; padding: 5px 9px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-fg); }
+.chip.on { background: var(--primary-700); color: #fff; }
+.gen-btn { height: 40px; border-radius: 9px; background: var(--accent-600); color: #fff; font: 600 13px/40px var(--font-body); text-align: center; position: relative; overflow: hidden; }
+.variant { border: 1px solid var(--border); border-radius: 11px; padding: 12px; font-size: 13px; line-height: 1.5; display: grid; gap: 8px; transition: border-color .3s, box-shadow .3s, opacity .4s, transform .4s var(--ease); }
+.variant .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--fg-muted); }
+.score { color: #15803d; font-weight: 600; }
+.skel { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--surface-sunken), var(--border), var(--surface-sunken)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.mini-post { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 11px; background: var(--surface); }
+.mini-post .hd { display: flex; align-items: center; gap: 6px; padding: 8px; font-weight: 600; }
+.mini-post .hd .avatar { width: 20px; height: 20px; border-width: 1px; }
+.mini-post .post { border-radius: 0; }
+.mini-post .cap { padding: 8px; color: var(--fg-muted); line-height: 1.4; }
+/* phases (set by script; phase 3 = finished, which is also the resting state) */
+.composer .v-real, .composer .v-skel { display: grid; gap: 12px; }
+.composer[data-phase="0"] .v-real, .composer[data-phase="1"] .v-real { display: none; }
+.composer[data-phase="2"] .v-skel, .composer[data-phase="3"] .v-skel, .composer[data-phase="0"] .v-skel { display: none; }
+.composer[data-phase="0"] .variants-empty { display: block; }
+.variants-empty { display: none; font-size: 13px; color: var(--fg-muted); border: 1px dashed var(--border); border-radius: 11px; padding: 24px 12px; text-align: center; }
+.composer[data-phase="0"] .typed { animation: type 2.6s steps(38) forwards; width: 0; }
+@keyframes type { to { width: 100%; } }
+.composer[data-phase="1"] .gen-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: sweep 1s linear infinite; }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.composer[data-phase="3"] .variant.pick { border-color: var(--primary-400); box-shadow: 0 0 0 3px rgba(109, 114, 207, .25); }
+.composer[data-phase="0"] .preview-body, .composer[data-phase="1"] .preview-body { opacity: .25; filter: grayscale(1); }
+.preview-body { transition: opacity .5s, filter .5s; }
+.status-line { font-size: 12px; color: var(--fg-muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.status-line .status-dot { margin-top: 4px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #15803d; }
+.composer[data-phase="1"] .status-dot { background: var(--accent-600); animation: blink .6s steps(1) infinite; }
+
+.video-card { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 13; background: var(--primary-900); color: #fff; display: grid; align-content: end; padding: 22px; gap: 8px; box-shadow: var(--shadow); }
+.video-card .vc-art { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; opacity: .55; }
+.video-card .vc-art .post { aspect-ratio: auto; }
+.video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,17,61,.1), rgba(15,17,61,.92) 72%); }
+.video-card > * { position: relative; z-index: 1; }
+.play { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-600); display: grid; place-items: center; margin-bottom: 10px; box-shadow: 0 0 0 10px rgba(217,119,6,.25); border: 0; cursor: pointer; }
+.video-card h3 { font-size: 22px; }
+.video-card p { color: var(--on-dark-muted); font-size: 14px; }
+@media (max-width: 980px) { .demo { grid-template-columns: 1fr; } .video-card { aspect-ratio: 16 / 10; } }
+@media (max-width: 760px) { .composer { grid-template-columns: 1fr; } .c-col + .c-col { border-left: 0; border-top: 1px solid var(--border); } }
+
+/* industries gallery */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.tab { border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 9px 16px; border-radius: 999px; font: 500 14px/1 var(--font-body); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--primary-700); border-color: var(--primary-700); color: #fff; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery .post { transition: transform .35s var(--ease); }
+.gallery .post:hover { transform: translateY(-4px) rotate(-.6deg); }
+.gallery .post.tall { grid-row: span 2; aspect-ratio: 4 / 5.2; }
+@media (min-width: 861px) { .gallery { grid-auto-flow: dense; } }
+.gallery-note { margin-top: 18px; font-size: 13px; color: var(--fg-muted); }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: grid; gap: 14px; align-content: start; }
+.step .num { font: 600 13px/1 var(--font-display); color: var(--accent-600); }
+.step h3 { font-size: 20px; }
+.step p { color: var(--fg-muted); font-size: 15px; }
+.step-visual { height: 150px; border-radius: 12px; background: var(--surface-sunken); position: relative; overflow: hidden; display: grid; place-items: center; }
+.sv-lines { width: 74%; display: grid; gap: 8px; }
+.sv-lines .skel:nth-child(2) { width: 84%; } .sv-lines .skel:nth-child(3) { width: 62%; }
+.approve-stack { display: grid; gap: 8px; width: 78%; }
+.ap-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 12px; }
+.pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.pill-review { background: #fdf0d5; color: #8a4b05; }
+.pill-ok { background: #dcf5e4; color: #14632f; animation: pop 4s infinite; }
+@keyframes pop { 0%, 40% { opacity: .3; transform: scale(.9); } 50%, 100% { opacity: 1; transform: scale(1); } }
+.sched { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 82%; }
+.sched i { height: 34px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); position: relative; }
+.sched i.has::after { content: ""; position: absolute; inset: 6px; border-radius: 4px; background: linear-gradient(135deg, #f59e2e, #d2462a); }
+.sched i.has.b::after { background: linear-gradient(135deg, #6d72cf, #2d3079); }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+/* festival */
+.festival { background: linear-gradient(180deg, var(--primary-950), #1d1450); color: var(--on-dark); position: relative; overflow: hidden; }
+.festival .section-head p { color: var(--on-dark-muted); }
+.fest-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.fest-list { display: grid; gap: 10px; }
+.fest { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+.fest.active { background: rgba(245,158,46,.12); border-color: rgba(245,158,46,.45); }
+.fest .date { text-align: center; font: 700 22px/1 var(--font-display); }
+.fest .date small { display: block; font: 600 10px/1.4 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-muted); }
+.fest b { font: 600 15px/1.3 var(--font-display); display: block; }
+.fest span { font-size: 13px; color: var(--on-dark-muted); }
+.fest .go { font-size: 12px; font-weight: 600; color: var(--accent-400); white-space: nowrap; }
+.fest-feature { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fest-feature .post { box-shadow: var(--shadow-lg); }
+.fest-feature .post:nth-child(2) { translate: 0 40px; }
+.kite { animation: sway 5s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
+.kite.k2 { animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes sway { 50% { transform: rotate(7deg) translateY(-6px); } }
+.flame { animation: flicker 1.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes flicker { 50% { transform: scaleY(1.15) scaleX(.92); } }
+@media (max-width: 900px) { .fest-grid { grid-template-columns: 1fr; } }
+
+/* calendar */
+.cal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.cal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.cal-head h3 { font-size: 18px; }
+.cal-head small { color: var(--fg-muted); font-size: 13px; }
+.cal-scroll { overflow-x: auto; }
+.cal-grid { min-width: 720px; display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-dow { padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--fg-muted); border-bottom: 1px solid var(--border); background: var(--surface-sunken); }
+.week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
+.day { min-height: 128px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
+.day:nth-child(7n) { border-right: 0; }
+.day .d { font-weight: 600; color: var(--fg-muted); }
+.day.today .d { color: #fff; background: var(--primary-700); border-radius: 6px; width: 24px; text-align: center; }
+.day.fest-day { background: rgba(245,158,46,.07); }
+.day.fest-day .d::after { content: " · Uttarayan"; color: var(--accent-600); }
+.cchip { display: flex; gap: 6px; align-items: center; padding: 4px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--c, #e1306c); box-shadow: 0 1px 2px rgba(0,0,0,.05); font-size: 11px; line-height: 1.25; min-width: 0; }
+.cchip .th { width: 26px; height: 26px; border-radius: 5px; flex: none; }
+.cchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dragging { position: absolute; top: 34px; width: calc(100% / 7 - 16px); left: calc(100% / 7 * 1 + 8px); animation: drag 7s var(--ease) infinite; z-index: 2; }
+@keyframes drag {
+  0%, 25% { left: calc(100% / 7 * 1 + 8px); transform: none; box-shadow: none; }
+  32% { transform: rotate(-3deg) scale(1.05); box-shadow: 0 12px 24px rgba(0,0,0,.18); }
+  60% { left: calc(100% / 7 * 3 + 8px); transform: rotate(-3deg) scale(1.05); box-shadow: 0 12px 24px rgba(0,0,0,.18); }
+  68%, 100% { left: calc(100% / 7 * 3 + 8px); transform: none; box-shadow: none; }
+}
+.cal-legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 20px; font-size: 12px; color: var(--fg-muted); border-top: 1px solid var(--border); }
+.cal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: grid; gap: 16px; align-content: start; }
+.plan.pop { border: 2px solid var(--primary-700); position: relative; box-shadow: var(--shadow); }
+.plan.pop::before { content: "Most popular"; position: absolute; top: -12px; left: 20px; background: var(--accent-600); color: #fff; font: 600 11px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; }
+.plan h3 { font-size: 18px; }
+.price { font: 700 34px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.price small { font: 500 14px/1 var(--font-body); color: var(--fg-muted); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--fg-muted); }
+.plan li::before { content: "✓"; color: var(--accent-600); font-weight: 700; margin-right: 8px; }
+.plan .btn { justify-content: center; height: 42px; }
+.btn-outline { border-color: var(--border); color: var(--fg); background: transparent; }
+.plans-note { margin-top: 16px; font-size: 13px; color: var(--fg-muted); }
+@media (max-width: 980px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .plans { grid-template-columns: 1fr; } }
+
+/* testimonials slot + faq */
+.slot { border: 1.5px dashed var(--border); border-radius: 16px; padding: 28px; color: var(--fg-muted); font-size: 14px; display: grid; gap: 6px; }
+.slot b { color: var(--fg); font-family: var(--font-display); }
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.faq summary { cursor: pointer; font: 600 16px/1.4 var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; color: var(--accent-600); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin-top: 10px; color: var(--fg-muted); font-size: 15px; }
+
+/* final cta */
+.final { background: var(--primary-900); color: #fff; overflow: hidden; position: relative; }
+.final .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-block: 80px; }
+.final h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
+.final p { color: var(--on-dark-muted); font-size: 18px; margin-block: 16px 26px; }
+.collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; transform: rotate(4deg); }
+.collage .post:nth-child(even) { translate: 0 24px; }
+@media (max-width: 860px) { .final .wrap { grid-template-columns: 1fr; } }
+
+footer { padding-block: 40px; font-size: 14px; color: var(--fg-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { color: var(--fg-muted); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reel-slide { opacity: 0; } .reel-slide:nth-child(1) { opacity: 1; }
+  .bar:nth-child(1) i { width: 100%; }
+}
+</style>
+
+<!-- Reusable illustrations. In production these are real photos / MP4 loops from the seeded workspace. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pizza" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="#e9a23b"/><circle cx="50" cy="50" r="37" fill="#c8432b"/>
+      <circle cx="50" cy="50" r="34" fill="#f6d77b"/>
+      <circle cx="38" cy="36" r="6" fill="#9e2a1e"/><circle cx="62" cy="40" r="6" fill="#9e2a1e"/><circle cx="45" cy="62" r="6" fill="#9e2a1e"/><circle cx="66" cy="62" r="5" fill="#9e2a1e"/>
+      <ellipse cx="52" cy="48" rx="5" ry="3" fill="#3e8e41" transform="rotate(-30 52 48)"/><ellipse cx="33" cy="54" rx="5" ry="3" fill="#3e8e41" transform="rotate(20 33 54)"/>
+    </symbol>
+    <symbol id="i-coffee" viewBox="0 0 100 100">
+      <path d="M38 22c-4 6 4 8 0 14M50 18c-4 6 4 8 0 14M62 22c-4 6 4 8 0 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="50" cy="84" rx="38" ry="8" fill="#f3e3d0"/>
+      <path d="M24 42h52l-6 38H30z" fill="#fffaf3"/><path d="M76 50h6a8 8 0 0 1 0 16h-8" stroke="#fffaf3" stroke-width="5" fill="none"/>
+      <ellipse cx="50" cy="42" rx="26" ry="6" fill="#8a5432"/><path d="M44 42c4-3 8-3 12 0-4 3-8 3-12 0z" fill="#e8c9a6"/>
+    </symbol>
+    <symbol id="i-cake" viewBox="0 0 100 100">
+      <rect x="20" y="52" width="60" height="30" rx="4" fill="#fff4f8"/><rect x="24" y="36" width="52" height="18" rx="4" fill="#ffd6e7"/>
+      <path d="M24 40q6 8 13 0t13 0 13 0 13 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="20" y="62" width="60" height="5" fill="#f28cb1"/>
+      <rect x="47" y="20" width="6" height="16" rx="2" fill="#fde8c4"/><ellipse class="flame" cx="50" cy="16" rx="4" ry="6" fill="#f59e2e"/>
+    </symbol>
+    <symbol id="i-dress" viewBox="0 0 100 100">
+      <path d="M50 10a5 5 0 1 1 4 6v4l26 12H20l26-12" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      <path d="M40 32h20l-2 14 18 42H24l18-42z" fill="#fef3c7"/><path d="M42 46h16" stroke="#f59e2e" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-gym" viewBox="0 0 100 100">
+      <rect x="14" y="34" width="12" height="32" rx="3" fill="#fff"/><rect x="26" y="40" width="8" height="20" rx="2" fill="#d2d3ef"/>
+      <rect x="74" y="34" width="12" height="32" rx="3" fill="#fff"/><rect x="66" y="40" width="8" height="20" rx="2" fill="#d2d3ef"/>
+      <rect x="34" y="47" width="32" height="6" rx="3" fill="#f59e2e"/>
+    </symbol>
+    <symbol id="i-house" viewBox="0 0 100 100">
+      <path d="M14 48 50 18l36 30" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      <rect x="24" y="44" width="52" height="40" fill="#fffaf0"/><rect x="44" y="60" width="12" height="24" fill="#c27c0e"/>
+      <rect x="30" y="52" width="10" height="10" fill="#7cc9ff"/><rect x="60" y="52" width="10" height="10" fill="#7cc9ff"/>
+    </symbol>
+    <symbol id="i-salon" viewBox="0 0 100 100">
+      <circle cx="30" cy="70" r="11" stroke="#fff" stroke-width="5" fill="none"/><circle cx="70" cy="70" r="11" stroke="#fff" stroke-width="5" fill="none"/>
+      <path d="M37 62 66 18M63 62 34 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="40" r="3" fill="#f59e2e"/>
+    </symbol>
+    <symbol id="i-kite" viewBox="0 0 100 100">
+      <g class="kite"><path d="M50 8 74 34 50 62 26 34z" fill="#f59e2e"/><path d="M50 8v54M26 34h48" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <path d="M50 62q-6 10 0 18t0 18" stroke="#fff" stroke-width="1.5" fill="none"/></g>
+      <g class="kite k2"><path d="M80 40 90 52 80 66 70 52z" fill="#c8432b"/><path d="M80 66q-3 8 0 14" stroke="#fff" stroke-width="1" fill="none"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="concept-note" role="note">
+  <div class="wrap"><span><b>Design concept for review.</b> Illustrations stand in for real photos, video loops and product screenshots. Posts marked "Example" are sample content.</span><span>SocialApp · landing v2</span></div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg></span>SocialApp</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#watch">Product</a><a href="#industries">Examples</a><a href="#festivals">Festivals</a><a href="#calendar">Calendar</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><a class="nav-signin" href="#">Sign in</a><a class="btn btn-accent" href="#pricing">See plans</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid-bg"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="hero-pill"><b>NEW</b> Uttarayan &amp; Republic Day templates are ready</span>
+        <h1 id="hero-title">A month of posts for your business, <em>ready before your chai.</em></h1>
+        <p class="hero-sub">SocialApp writes captions, designs images and plans your calendar in your brand's voice. You approve every post before it goes out.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#pricing">See plans</a>
+          <a class="btn btn-ghost-dark" href="#watch"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch it work</a>
+        </div>
+        <div class="hero-proof">
+          <span><i class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#f59e2e" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>Plans from ₹1,999 a month</span>
+          <span><i class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#f59e2e" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>Nothing posts without your approval</span>
+          <span><i class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#f59e2e" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>English, Hindi, Gujarati</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Example reel playing on a phone">
+        <div class="post-wall" aria-hidden="true" id="wall"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="reel-slide t-pizza"><svg class="art"><use href="#i-pizza"/></svg></div>
+            <div class="reel-slide t-coffee"><svg class="art"><use href="#i-coffee"/></svg></div>
+            <div class="reel-slide t-cake"><svg class="art"><use href="#i-cake"/></svg></div>
+            <div class="reel-ui">
+              <div>
+                <div class="bars"><span class="bar"><i></i></span><span class="bar"><i></i></span><span class="bar"><i></i></span></div>
+                <div class="reel-handle"><span class="avatar"></span>bellavista.trattoria <span class="example-tag" style="margin-left:auto">Example</span></div>
+              </div>
+              <p class="reel-caption"><b>Wood-fired Fridays</b>Fresh mozzarella, slow-proved dough, and a table waiting for you. Book tonight 🍕 #AhmedabadEats</p>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc-1"><span class="ic" style="background:#fdf0d5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a4b05" stroke-width="2"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/></svg></span><span>3 caption variants<small>Brand fit 92 / 100</small></span></div>
+        <div class="float-card fc-2"><span class="ic" style="background:#dcf5e4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14632f" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></span><span>Approved by Priya<small>2 minutes ago</small></span></div>
+        <div class="float-card fc-3"><span class="ic" style="background:var(--primary-50)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d3079" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Scheduled · Fri 7:00 pm<small>Instagram + Facebook</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="platforms" aria-label="Supported platforms">
+    <div class="wrap">
+      <p>Formats sized for every channel you use</p>
+      <div class="plat-list">
+        <span class="plat"><i style="background:#e1306c"></i>Instagram</span>
+        <span class="plat"><i style="background:#1877f2"></i>Facebook</span>
+        <span class="plat"><i style="background:#0a66c2"></i>LinkedIn</span>
+        <span class="plat"><i style="background:#4285f4"></i>Google Business</span>
+        <span class="plat"><i style="background:#888aa0"></i>X</span>
+        <span class="plat"><i style="background:#e60023"></i>Pinterest</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Watch it work</span>
+        <h2 id="watch-title">From a one-line brief to a ready post in under a minute</h2>
+        <p>Type what you want to promote. SocialApp writes options in your voice, scores them against your brand, and shows exactly how the post will look.</p>
+      </div>
+      <div class="demo">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>Create · Social post</span></div>
+          <div class="composer" id="composer" data-phase="3">
+            <div class="c-col">
+              <span class="c-label">Brief</span>
+              <div class="field"><span class="typed">Weekend offer: 20% off family pizza meals</span><span class="caret"></span></div>
+              <span class="c-label">Platforms</span>
+              <div class="chips"><span class="chip on">Instagram</span><span class="chip on">Facebook</span><span class="chip">Google</span></div>
+              <span class="c-label">Tone</span>
+              <div class="chips"><span class="chip on">Friendly</span><span class="chip">Bold</span><span class="chip">Playful</span></div>
+              <div class="gen-btn">Generate · 1 credit</div>
+            </div>
+            <div class="c-col">
+              <span class="c-label">Variants</span>
+              <div class="status-line"><span class="status-dot"></span><span id="status-text">3 variants ready · checked against your brand voice</span></div>
+              <div class="variants-empty">Variants appear here</div>
+              <div class="v-skel">
+                <div class="variant"><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:55%"></div></div>
+                <div class="variant"><div class="skel"></div><div class="skel" style="width:70%"></div></div>
+              </div>
+              <div class="v-real">
+                <div class="variant pick">Family night just got tastier. 20% off every family pizza meal this Saturday and Sunday. Bring everyone 🍕<div class="meta"><span>#WeekendFeast #AhmedabadEats</span><span class="score">92</span></div></div>
+                <div class="variant">Four slices, four smiles. Our weekend family meal deal is back with 20% off. Dine in or take away.<div class="meta"><span>142 / 2,200 chars</span><span class="score">88</span></div></div>
+                <div class="variant">Saturday plans: sorted. 20% off family pizza meals all weekend at Bellavista.<div class="meta"><span>Shorter · more casual</span><span class="score">85</span></div></div>
+              </div>
+            </div>
+            <div class="c-col">
+              <span class="c-label">Instagram preview</span>
+              <div class="mini-post preview-body">
+                <div class="hd"><span class="avatar"></span>bellavista.trattoria</div>
+                <div class="post t-pizza"><svg class="art"><use href="#i-pizza"/></svg><span class="tag example-tag">Example</span></div>
+                <div class="cap"><b style="color:var(--fg)">bellavista.trattoria</b> Family night just got tastier. 20% off every family pizza… <span style="opacity:.7">more</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="vc-art" aria-hidden="true">
+            <div class="post t-coffee"><svg class="art"><use href="#i-coffee"/></svg></div>
+            <div class="post t-dress"><svg class="art"><use href="#i-dress"/></svg></div>
+            <div class="post t-gym"><svg class="art"><use href="#i-gym"/></svg></div>
+            <div class="post t-house"><svg class="art"><use href="#i-house"/></svg></div>
+          </div>
+          <button class="play" type="button" aria-label="Play the 90-second product tour (video slot)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
+          <h3>The 90-second tour</h3>
+          <p>Brand setup, one post, one week planned. Recorded on a real workspace, with captions, no sound needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="industries" aria-labelledby="ind-title" style="background:var(--surface);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Made for your kind of business</span>
+        <h2 id="ind-title">See the posts it makes for businesses like yours</h2>
+        <p>Pick your industry. Every tile is a format SocialApp produces: feed posts, story frames, carousels and offer cards.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Industry" id="ind-tabs"></div>
+      <div class="gallery" id="gallery" role="tabpanel"></div>
+      <p class="gallery-note">Examples generated for a demo workspace. Your posts use your logo, colours, photos and products.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 id="steps-title">You stay in charge at every step</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-visual"><div class="sv-lines"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+          <span class="num">Step 1 · Create</span><h3>Tell it what to promote</h3>
+          <p>An offer, a new dish, a hiring post or a festival greeting. It already knows your brand, products and tone.</p>
+        </article>
+        <article class="step">
+          <div class="step-visual"><div class="approve-stack">
+            <div class="ap-row">Wood-fired Fridays <span class="pill pill-ok">Approved</span></div>
+            <div class="ap-row">Weekend family deal <span class="pill pill-review">In review</span></div>
+            <div class="ap-row">Uttarayan special <span class="pill pill-review">In review</span></div>
+          </div></div>
+          <span class="num">Step 2 · Approve</span><h3>Review, edit, approve</h3>
+          <p>Change a word or regenerate one option. Your team sees who approved what, and when.</p>
+        </article>
+        <article class="step">
+          <div class="step-visual"><div class="sched"><i class="has"></i><i></i><i class="has b"></i><i></i><i class="has"></i><i></i><i class="has b"></i><i></i><i class="has"></i><i></i></div></div>
+          <span class="num">Step 3 · Schedule</span><h3>Drop it on the calendar</h3>
+          <p>Drag posts to the days you want, or let SocialApp fill the gaps in your month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section festival" id="festivals" aria-labelledby="fest-title">
+    <div class="wrap">
+      <div class="fest-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:28px">
+            <span class="eyebrow" style="color:var(--accent-400)">Festival calendar</span>
+            <h2 id="fest-title">Never miss a festival post again</h2>
+            <p>SocialApp knows the Indian festival calendar and drafts your greeting and offer a week ahead, so you only have to approve.</p>
+          </div>
+          <div class="fest-list">
+            <div class="fest"><div class="date">25<small>Dec</small></div><div><b>Christmas</b><span>Greeting + family dinner offer</span></div><span class="go">Drafted</span></div>
+            <div class="fest"><div class="date">1<small>Jan</small></div><div><b>New Year</b><span>Countdown story + reservation post</span></div><span class="go">Drafted</span></div>
+            <div class="fest active"><div class="date">14<small>Jan</small></div><div><b>Uttarayan</b><span>Kite-day special, terrace hours</span></div><span class="go">Preview →</span></div>
+            <div class="fest"><div class="date">26<small>Jan</small></div><div><b>Republic Day</b><span>Tricolour greeting</span></div><span class="go">Scheduled</span></div>
+          </div>
+        </div>
+        <div class="fest-feature">
+          <div class="post t-kite"><svg class="art"><use href="#i-kite"/></svg><span class="tag example-tag">Example</span><div class="ov"><b>Happy Uttarayan!</b><small>Terrace open from 7 am · Feed post</small></div></div>
+          <div class="post t-pizza"><svg class="art"><use href="#i-pizza"/></svg><span class="tag example-tag">Example</span><div class="ov"><b>Kite-day combo ₹499</b><small>14–15 Jan only · Story</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calendar" aria-labelledby="cal-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Content calendar</span>
+        <h2 id="cal-title">Your whole month at a glance</h2>
+        <p>Every post shows its picture and platform. Drag one to a new day and it reschedules.</p>
+      </div>
+      <div class="cal">
+        <div class="cal-head"><h3>January 2027</h3><small>All times IST · Example workspace</small></div>
+        <div class="cal-scroll">
+          <div class="cal-grid">
+            <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div><div class="cal-dow">Sun</div>
+            <div class="week">
+              <div class="day"><span class="d">11</span><div class="cchip" style="--c:#1877f2"><i class="th t-coffee"></i><span>9:00 · Monday brew</span></div></div>
+              <div class="day"><span class="d">12</span></div>
+              <div class="day today"><span class="d">13</span><div class="cchip" style="--c:#4285f4"><i class="th t-house"></i><span>11:00 · Terrace hours</span></div></div>
+              <div class="day fest-day"><span class="d">14</span><div class="cchip" style="--c:#e1306c"><i class="th t-kite"></i><span>7:00 · Happy Uttarayan</span></div><div class="cchip" style="--c:#e1306c"><i class="th t-pizza"></i><span>12:30 · Kite combo</span></div></div>
+              <div class="day"><span class="d">15</span><div class="cchip" style="--c:#1877f2"><i class="th t-pizza"></i><span>19:00 · Wood-fired Fri</span></div></div>
+              <div class="day"><span class="d">16</span><div class="cchip" style="--c:#e1306c"><i class="th t-cake"></i><span>18:00 · Tiramisu</span></div></div>
+              <div class="day"><span class="d">17</span></div>
+              <div class="cchip dragging" style="--c:#0a66c2" aria-hidden="true"><i class="th t-gym"></i><span>10:00 · We're hiring</span></div>
+            </div>
+            <div class="week">
+              <div class="day"><span class="d">18</span></div>
+              <div class="day"><span class="d">19</span><div class="cchip" style="--c:#e1306c"><i class="th t-salon"></i><span>17:00 · Chef's table</span></div></div>
+              <div class="day"><span class="d">20</span></div>
+              <div class="day"><span class="d">21</span><div class="cchip" style="--c:#1877f2"><i class="th t-coffee"></i><span>9:00 · New menu</span></div></div>
+              <div class="day"><span class="d">22</span></div>
+              <div class="day"><span class="d">23</span><div class="cchip" style="--c:#e1306c"><i class="th t-pizza"></i><span>13:00 · Family deal</span></div></div>
+              <div class="day"><span class="d">24</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cal-legend"><span><i style="background:#e1306c"></i>Instagram</span><span><i style="background:#1877f2"></i>Facebook</span><span><i style="background:#0a66c2"></i>LinkedIn</span><span><i style="background:#4285f4"></i>Google Business</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="price-title" style="background:var(--surface);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="price-title">Pick the plan that matches how much you post.</h2>
+        <p>One credit writes a caption. An image costs five.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><h3>Starter</h3><div class="price">₹1,999<small> /month</small></div><ul><li>200 credits</li><li>3 platforms</li><li>1 brand, 2 users</li><li>20 images</li></ul><a class="btn btn-outline" href="#">Choose Starter</a></div>
+        <div class="plan pop"><h3>Pro</h3><div class="price">₹3,999<small> /month</small></div><ul><li>800 credits</li><li>7 platforms</li><li>3 brands, 5 users</li><li>Automation</li></ul><a class="btn btn-primary" href="#">Choose Pro</a></div>
+        <div class="plan"><h3>Premium</h3><div class="price">₹5,999<small> /month</small></div><ul><li>3,000 credits</li><li>7 platforms</li><li>10 brands, 20 users</li><li>Advanced AI</li></ul><a class="btn btn-outline" href="#">Choose Premium</a></div>
+      </div>
+      <p class="plans-note">Prices exclude GST. Plan limits come from the live plan table.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-title">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Customers</span><h2 id="t-title">What business owners say</h2></div>
+      <div class="slot"><b>Testimonial carousel slot</b>Shows published testimonials from the admin panel, each with the owner's photo and a 6-second clip of their feed. Hidden entirely while none are published.</div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2 id="faq-title">Questions before you start</h2></div>
+      <div class="faq">
+        <details open><summary>Will it post anything without asking me?</summary><p>No. Every post waits for your approval. You can approve one at a time or a whole week at once.</p></details>
+        <details><summary>Can it use my own photos?</summary><p>Yes. Upload photos to your brand assets and SocialApp uses them in posts, or it can design an image for you.</p></details>
+        <details><summary>Which languages does it write in?</summary><p>English, Hindi and Gujarati today, with the same brand voice in each.</p></details>
+        <details><summary>Is there a free plan?</summary><p>No. SocialApp is paid only, starting at ₹1,999 a month plus GST. If you want to see it working before you buy, book a demo and we will walk through a real workspace.</p></details>
+        <details><summary>What is a credit?</summary><p>One credit writes one caption with its variants. An image costs five. Unused credits reset each month.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <div>
+        <h2 id="final-title">Plan next month's posts this afternoon</h2>
+        <p>Set up your brand in five minutes and have next month drafted this afternoon.</p>
+        <a class="btn btn-accent" href="#pricing">See plans</a>
+      </div>
+      <div class="collage" aria-hidden="true" id="collage"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 SocialApp</span><nav aria-label="Footer"><a href="#">About</a><a href="#">Contact</a><a href="#">Book a demo</a><a href="#">Privacy</a><a href="#">Terms</a></nav></div>
+</footer>
+
+<script>
+(function () {
+  var T = function (art, title, sub, tall) {
+    return '<div class="post t-' + art + (tall ? ' tall' : '') + '"><svg class="art"><use href="#i-' + art + '"/></svg>' +
+      '<span class="tag example-tag">Example</span><div class="ov"><b>' + title + '</b><small>' + sub + '</small></div></div>';
+  };
+  var IND = {
+    "Restaurant": [["pizza","Wood-fired Fridays","Feed post",1],["coffee","Sunday brunch is back","Story"],["cake","Tiramisu, made today","Carousel · 4 slides"],["pizza","Family deal: 20% off","Offer card"],["house","Now open on the terrace","Google Business"],["salon","Meet Chef Marco","Reel cover"]],
+    "Café": [["coffee","Monsoon menu is here","Feed post",1],["cake","Cake of the week","Story"],["coffee","Buy 5, get 1 free","Offer card"],["house","Work-from-café hours","Google Business"],["coffee","Latte art by Riya","Reel cover"],["cake","Order for Christmas","Carousel"]],
+    "Salon": [["salon","Bridal season slots open","Feed post",1],["dress","Before & after","Carousel · 3 slides"],["salon","Tuesday 15% off","Offer card"],["salon","We're hiring stylists","Hiring post"],["cake","5 years together","Story"],["house","Find us in Satellite","Google Business"]],
+    "Fitness": [["gym","January transformation","Feed post",1],["gym","6 am bootcamp","Story"],["gym","First month ₹999","Offer card"],["coffee","Post-workout menu","Carousel"],["gym","Coach of the month","Reel cover"],["house","New branch in Bopal","Google Business"]],
+    "Boutique": [["dress","Festive edit is live","Feed post",1],["dress","3 ways to style it","Carousel · 3 slides"],["dress","Flat 30% this weekend","Offer card"],["salon","Custom tailoring","Story"],["dress","Customer of the week","Reel cover"],["house","Visit our CG Road store","Google Business"]],
+    "Real estate": [["house","2 BHK, ready to move","Feed post",1],["house","Site visit this Sunday","Story"],["house","Zero brokerage week","Offer card"],["house","Floor plan walkthrough","Carousel"],["coffee","Meet our advisors","Reel cover"],["kite","Uttarayan greetings","Festival post"]]
+  };
+  var tabs = document.getElementById("ind-tabs"), gallery = document.getElementById("gallery");
+  function render(name) {
+    gallery.innerHTML = IND[name].map(function (p) { return T(p[0], p[1], p[2], p[3]); }).join("");
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-selected", b.textContent === name ? "true" : "false"); });
+  }
+  Object.keys(IND).forEach(function (name) {
+    var b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + name.replace(/\W/g, "");
+    b.textContent = name; b.addEventListener("click", function () { render(name); });
+    tabs.appendChild(b);
+  });
+  render("Restaurant");
+
+  // Hero post wall and closing collage
+  var arts = ["pizza","coffee","cake","dress","gym","house","salon","kite"];
+  var wall = document.getElementById("wall"), cols = "";
+  for (var c = 0; c < 3; c++) {
+    var tiles = "";
+    for (var i = 0; i < 10; i++) { var a = arts[(i * 3 + c * 2) % arts.length]; tiles += '<div class="post t-' + a + '"><svg class="art"><use href="#i-' + a + '"/></svg></div>'; }
+    cols += '<div class="wall-col">' + tiles + tiles + '</div>';
+  }
+  wall.innerHTML = cols;
+  document.getElementById("collage").innerHTML = arts.slice(0, 6).map(function (a) { return '<div class="post t-' + a + '"><svg class="art"><use href="#i-' + a + '"/></svg></div>'; }).join("");
+
+  // Composer loop: rests on the finished state, then replays typing → generating → variants → picked.
+  var comp = document.getElementById("composer"), status = document.getElementById("status-text");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phases = [[0, 3200, "Waiting for your brief"], [1, 2400, "Writing in your brand voice…"], [2, 2200, "3 variants ready · checking brand fit"], [3, 5000, "3 variants ready · checked against your brand voice"]];
+  var idx = 3;
+  function step() {
+    idx = (idx + 1) % phases.length;
+    comp.setAttribute("data-phase", phases[idx][0]);
+    status.textContent = phases[idx][2];
+    setTimeout(step, phases[idx][1]);
+  }
+  if (!reduce) setTimeout(step, 4000);
+})();
+</script>
+
+</body></html>

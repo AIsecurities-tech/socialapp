@@ -1,0 +1,25 @@
+node_modules
+.next
+.env
+*.log
+dist
+*.tsbuildinfo
+.DS_Store
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Secrets and local-only output
+.github.env
+*.env
+.env.*
+!.env.example
+.e2e-results/
+/out/
+/static-site/
+
+/marketing/

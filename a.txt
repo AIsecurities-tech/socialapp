@@ -1,0 +1,24 @@
+﻿--- pages ---
+FAIL     0  /login                                     got 0
+FAIL     0  /login                                     got 0
+FAIL     0  /signup                                    got 0
+
+--- social sign-in readiness ---
+FAIL     0  /api/auth/oauth/providers                  got 0
+FAIL     0  /api/auth/oauth/providers                  got 0
+FAIL     0  /api/auth/oauth/providers                  got 0
+
+--- start always redirects, never 500s ---
+FAIL     0  /api/auth/oauth/google/start               got 0
+FAIL     0  /api/auth/oauth/facebook/start             got 0
+FAIL     0  /api/auth/oauth/microsoft/start            got 0
+FAIL     0  /api/auth/oauth/nonsense/start             got 0
+
+--- callback refuses a forged or absent flow ---
+FAIL     0  /api/auth/oauth/google/callback            got 0
+FAIL     0  /api/auth/oauth/google/callback?code=fake&state=forged got 0
+
+--- password sign-in still works ---
+FAIL     0  /api/auth/login                            sign-in failed
+
+0 passed, 13 failed

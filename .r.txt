@@ -1,0 +1,2 @@
+﻿   7: # the repository folder — that is a filesystem path, not the application name, and
+  81: Write-Output "$changedCount file(s), $totalReplacements replacement(s)$(if ($WhatIf) { ' — dry run, nothing written' })"

@@ -1,0 +1,11 @@
+﻿measure-pages.ps1                  nonAscii=0     bom=False
+probe-auth-pages.ps1               nonAscii=0     bom=False
+probe-generation.ps1               nonAscii=0     bom=False
+probe-mutations.ps1                nonAscii=0     bom=False
+probe-oauth-redirect.ps1           nonAscii=0     bom=False
+probe-routes.ps1                   nonAscii=0     bom=False
+probe-social-signin.ps1            nonAscii=0     bom=False
+rename-app.ps1                     nonAscii=6     bom=False
+seed-credentials.ps1               nonAscii=0     bom=False
+start-all.ps1                      nonAscii=0     bom=False
+verify-all.ps1                     nonAscii=0     bom=False

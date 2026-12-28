@@ -1,0 +1,15 @@
+export const DEFAULT_THEME = {
+  colorPrimary: "#2D3079",
+  colorAccent: "#D97706",
+  colorSurface: "#F8FAFC",
+  colorSurfaceDk: "#11132F",
+  colorInk: "#17182E",
+  colorInkDk: "#F8FAFC",
+  fontDisplay: "Sora",
+  fontBody: "Inter",
+  radiusPx: 12,
+  logoUrl: null,
+  faviconEmoji: "✦",
+  siteName: "SocialApp",
+  tagline: "Brand-aware content, reviewed by you.",
+};

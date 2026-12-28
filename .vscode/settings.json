@@ -1,0 +1,7 @@
+{
+    "simpleBrowser.focusLockIndicator.enabled": true,
+    "workbench.externalBrowser": "edge",
+    "debug.javascript.defaultRuntimeExecutable": {
+        "pwa-node": "node"
+    }
+}

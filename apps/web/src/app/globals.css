@@ -1,0 +1,185 @@
+@import "../../../../packages/design-system/src/tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are requested once from the document <head> in layout.tsx, driven by the
+   admin-selected theme. A second @import here duplicated that render-blocking
+   request, and sat after the @tailwind rules, where @import is invalid anyway. */
+
+:root {
+  --surface: 210 40% 98%;
+  --surface-raised: 0 0% 100%;
+  --ink: 238 33% 14%;
+  --ink-muted: 220 13% 42%;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: hsl(var(--surface));
+  color: hsl(var(--ink));
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--primary-500));
+  outline-offset: 3px;
+}
+
+.font-display { font-family: var(--font-display); }
+
+.card-surface {
+  border: 1px solid hsl(var(--ink) / 0.12);
+  border-radius: var(--radius-base);
+  background-color: hsl(var(--surface-raised));
+  box-shadow: 0 1px 2px hsl(var(--ink) / 0.04);
+}
+
+/* ------------------------------------------------------------- motion ----
+   Landing-page motion. Every animation is decorative: content is fully
+   readable with animation disabled, and the paused / reduced-motion blocks
+   below neutralise all of it. */
+@keyframes socialapp-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes socialapp-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+@keyframes socialapp-pulse-ring {
+  0%   { opacity: 0.55; transform: scale(0.94); }
+  70%  { opacity: 0;    transform: scale(1.35); }
+  100% { opacity: 0;    transform: scale(1.35); }
+}
+@keyframes socialapp-sweep {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes socialapp-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes socialapp-draw {
+  from { stroke-dashoffset: var(--dash, 400); }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* The landing header is `sticky top-0` and one row (4.25rem + 1px border = 69px)
+   at every width, because overflow links live in its menu instead of wrapping.
+   scroll-padding-top reserves that height plus breathing room so every in-page
+   anchor lands clear of it. Re-measure if the header height changes. */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* Revealed by the Reveal client component once the element scrolls into view.
+   Content is visible by default and only animates when JavaScript is present
+   to animate it. */
+.reveal[data-reveal="pending"] { opacity: 0; }
+.reveal[data-reveal="in"] {
+  animation: socialapp-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.animate-float { animation: socialapp-float 6s ease-in-out infinite; }
+.animate-pulse-ring { animation: socialapp-pulse-ring 2.8s ease-out infinite; }
+.animate-draw { stroke-dasharray: var(--dash, 400); animation: socialapp-draw 1.6s ease-out forwards; }
+
+/* A single glint that crosses a card on hover, used on the feature frames. */
+.sweep-host { position: relative; overflow: hidden; }
+.sweep-host::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, hsl(0 0% 100% / 0.14), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.sweep-host:hover::after { animation: socialapp-sweep 0.9s ease-out; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: socialapp-marquee 34s linear infinite;
+}
+.marquee-host:hover .marquee-track { animation-play-state: paused; }
+
+/* Lift used by the dynamic feature and capability cards. */
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 16px 36px hsl(var(--ink) / 0.13); }
+
+/* Post wall drift (auth backdrop). The hero wall is still on purpose. */
+@keyframes socialapp-wall {
+  to { transform: translateY(-50%); }
+}
+
+/* ---------------------------------------------------------- hero motion ----
+   One orchestrated entrance (H1, sub, CTAs, phone, sequence stagger in via
+   --d), then three gentle loops: the phone floats, its three example posts
+   crossfade, and the Draft / Approved / Scheduled markers pulse in turn.
+   With animation off, everything sits in its final visible state: the first
+   post shows, the other two are transparent, all three steps are filled. */
+@keyframes socialapp-hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes socialapp-slide {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  31%  { opacity: 1; }
+  37%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes socialapp-step {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 hsl(var(--accent-400) / 0); }
+  6%       { transform: scale(1.14); box-shadow: 0 0 0 0 hsl(var(--accent-400) / 0.55); }
+  22%      { transform: scale(1); box-shadow: 0 0 0 10px hsl(var(--accent-400) / 0); }
+}
+@keyframes socialapp-glow {
+  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
+}
+.hero-in {
+  animation: socialapp-hero-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-float > div { animation: socialapp-float 7s ease-in-out 1.4s infinite; }
+.hero-glow { animation: socialapp-glow 7s ease-in-out infinite; }
+.hero-slide {
+  opacity: 0;
+  animation: socialapp-slide 15s linear infinite both;
+  animation-delay: var(--d, 0s);
+}
+.hero-slide[data-first] { opacity: 1; }
+.hero-step { animation: socialapp-step 9s ease-out infinite; animation-delay: var(--d, 0s); }
+
+/* ------------------------------------------------------------ Pause motion ----
+   Set on <html> by PauseMotionToggle (components/landing/motion.ts). Stops
+   every CSS animation and transition on any page, including the marquee, the
+   phone crossfade and the auth post wall. JavaScript loops read the same
+   attribute through useMotionPaused(). Content stays visible. */
+html[data-motion="paused"] { scroll-behavior: auto; }
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="paused"] .reveal,
+html[data-motion="paused"] .reveal[data-reveal="pending"],
+html[data-motion="paused"] .reveal[data-reveal="in"] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Content must never stay invisible because motion is switched off. */
+  .reveal, .reveal[data-reveal="pending"], .reveal[data-reveal="in"] { opacity: 1; animation: none; }
+  .marquee-track { animation: none; }
+  .lift:hover { transform: none; }
+}

@@ -1,0 +1,135 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Three-region header": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447493276
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447520125
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448599682
+      }
+    ],
+    "1.2 Verify header": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447493515
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798448617219
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449018867
+      }
+    ],
+    "2.1 Fixed headline and CTAs": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447493738
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449038665
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449606324
+      }
+    ],
+    "2.2 Hero composition": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447493963
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449623200
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449984870
+      }
+    ],
+    "2.3 Pause motion and wording": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447494292
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798450007093
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452557417
+      }
+    ],
+    "3.1 CTAs and links": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447494523
+      },
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452571272
+      },
+      {
+        "executionId": "38324d42-03e4-4b22-8e74-c8fb9b7eeb3d",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798461399293
+      }
+    ],
+    "3.2 Pricing and structured data": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447494753
+      }
+    ],
+    "3.3 Verify landing page": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798447494945
+      }
+    ],
+    "1. Header": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798449019306
+      }
+    ],
+    "2. Hero": [
+      {
+        "executionId": "19e39ca6-8a7b-4e83-a9f0-aadcb837bad6",
+        "chatSessionId": "sess_f4495c67-a9bf-4e6f-84a7-8f4f62ef996e",
+        "timestamp": 1798452557766
+      }
+    ]
+  }
+}

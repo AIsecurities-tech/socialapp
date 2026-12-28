@@ -1,0 +1,11 @@
+﻿PASS  login as owner@bellavista.test
+
+--- Caption generation ---
+PASS  caption request accepted (HTTP 202)
+
+--- Image generation ---
+PASS  image request accepted (HTTP 202)
+
+--- Outcome ---
+caption:       job gen_fdf295b4-75f0-4957-a65b-a5d6a1fe3c4d queued INFO  caption - worker recorded DEAD_LETTER after 5 attempt(s)         reason: Generation failed without creating output. Try again or review provider health. DEAD_LETTER
+image:         job img_f0900a51-2603-4444-aa08-4894769a3e1a queued INFO  image - worker recorded DEAD_LETTER after 5 attempt(s)         reason: Generation failed without creating output. Try again or review provider health. DEAD_LETTER

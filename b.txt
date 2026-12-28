@@ -1,0 +1,19 @@
+﻿--- provider readiness ---
+FAIL  readiness endpoint responds                                Unable to connect to the remote server
+
+--- authorize redirect ---
+FAIL  google start refuses cleanly to /login                     HTTP 0
+FAIL  facebook start refuses cleanly to /login                   HTTP 0
+FAIL  microsoft start refuses cleanly to /login                  HTTP 0
+FAIL  unknown provider refuses                                   HTTP 0
+
+--- callback defences ---
+FAIL  callback without code or state refuses                     
+FAIL  callback with forged state refuses (no flow cookie)        
+FAIL  callback handles access_denied                             
+PASS  next= cannot smuggle an external origin                    
+
+--- login page surfaces the reason ---
+FAIL  login renders the error query parameter                    Unable to connect to the remote server
+
+1 passed, 9 failed
